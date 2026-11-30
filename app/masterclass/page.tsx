@@ -21,7 +21,7 @@ import { GCPE, PGP, SIMULATOR } from "@/lib/programmes";
 export const metadata: Metadata = {
   title: "PE Masterclass",
   description:
-    "Free 4 hour 20 minute private equity masterclass. Process, interview judgment, paper LBO, diligence, and an action plan. Then the Day One Simulator, GCPE, or PGP.",
+    "Free six-hour private equity masterclass. Networking, behaviourals, and technicals, then a thirty-day action plan. Follow with the Day One Simulator, GCPE, or PGP.",
   alternates: { canonical: MASTERCLASS.slug },
   openGraph: {
     title: "PE Masterclass | Norland Academy",
@@ -107,10 +107,12 @@ export default function MasterclassPage() {
       <section id="watch" className="py-14 md:py-20 bg-white border-b border-gray-200 scroll-mt-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-3">The lecture</p>
-          <h2 className="text-3xl sm:text-4xl font-heading font-bold text-black mb-3">Six parts. One sitting.</h2>
+          <h2 className="text-3xl sm:text-4xl font-heading font-bold text-black mb-3">
+            Networking. Behaviourals. Technicals.
+          </h2>
           <p className="text-sm text-gray-600 mb-10 max-w-2xl">
-            Built as a single long-form lecture with chapter timestamps, the same format as a recruiting masterclass,
-            rewritten for PE rather than IB campus hiring. Open a chapter and work it in order.
+            One six-hour lecture with chapter timestamps. Two parts on networking, one on behaviourals, three on
+            technicals, then the action plan. Open a chapter and work it in order.
           </p>
           <MasterclassPlayer />
         </div>

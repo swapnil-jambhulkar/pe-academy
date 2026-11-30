@@ -1,13 +1,17 @@
-/** Free PE Masterclass: a 4 hour 20 minute course modelled on a single long-form recruiting masterclass. */
+/** Free PE Masterclass: a six-hour course on networking, behaviourals, and technicals. */
+
+import { MASTERCLASS_PARTS } from "@/lib/masterclass-curriculum";
+
+export { MASTERCLASS_PARTS };
 
 export const MASTERCLASS = {
   slug: "/masterclass",
   shortName: "PE Masterclass",
   name: "The Private Equity Masterclass",
-  durationLabel: "4 hours 20 minutes",
-  durationIso: "PT4H20M",
-  tagline: "How PE hiring works, how a paper LBO is built, and how a deal is killed or defended.",
-  body: "One course. Free. Built for people who have sat on a deal team and have not yet owned the recommendation. Three components: process, judgment, and LBO technicals. Then an action plan.",
+  durationLabel: "6 hours",
+  durationIso: "PT6H",
+  tagline: "Networking, behaviourals, and technicals for a private equity seat.",
+  body: "One course. Free. Six hours. The same three components that decide a finance interview, rebuilt for private equity: networking, behaviourals, and technicals. Then a thirty-day action plan.",
   /** Set this when the recorded lecture is published. Leave empty to teach from the written chapters. */
   youtubeId: "",
 } as const;
@@ -31,22 +35,18 @@ export type MasterclassPart = {
   lessons: MasterclassLesson[];
 };
 
-import { MASTERCLASS_PARTS } from "@/lib/masterclass-curriculum";
-
-export { MASTERCLASS_PARTS };
-
 export const MASTERCLASS_PILLARS = [
   {
-    title: "Process",
-    body: "On-cycle, off-cycle, headhunters, and the deal sheet. PE recruiting is not campus IB with extra modelling.",
+    title: "Networking",
+    body: "How a PE seat is actually filled: on-cycle, off-cycle, headhunters, the deal sheet, and outreach that is not a coffee-chat habit.",
   },
   {
-    title: "Judgment",
-    body: "Walking a deal, writing a kill argument, and surviving a commercial discussion that is not a textbook case.",
+    title: "Behaviourals",
+    body: "Why PE, an eight-minute deal walk, and stories a partner can test. Unique, specific, and short.",
   },
   {
     title: "Technicals",
-    body: "Paper LBO, returns, debt capacity, and the three-statement logic interviewers actually fail people on.",
+    body: "Statements, equity versus enterprise value, returns, a paper LBO, then diligence and the investment committee.",
   },
 ] as const;
 
@@ -78,7 +78,7 @@ export const MASTERCLASS_FAQ = [
   {
     question: "How long is it?",
     answer:
-      "Four hours and twenty minutes across six parts. You can take it in one sitting or one part at a time. The timestamps are built for a single recorded lecture when that file is published.",
+      "Six hours. Networking, behaviourals, and technicals, then a short action plan. Take it in one sitting or one part at a time. Timestamps match the recorded lecture when that file is published.",
   },
   {
     question: "Is this the same as GCPE or PGP?",
