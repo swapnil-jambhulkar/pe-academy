@@ -7,6 +7,7 @@ const linkGroups = [
     links: [
       { label: "GCPE", href: "/gcpe" },
       { label: "PGP", href: "/pgp" },
+      { label: "PE Masterclass", href: "/masterclass" },
       { label: "Apply", href: "/apply" },
       { label: "Day One Simulator", href: "/simulator" },
       { label: "PE Forum", href: "/guild" },

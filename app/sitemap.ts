@@ -24,6 +24,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
     {
+      url: `${baseUrl}/masterclass`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.94,
+    },
+    {
       url: `${baseUrl}/programme`,
       lastModified: new Date(),
       changeFrequency: "weekly",
