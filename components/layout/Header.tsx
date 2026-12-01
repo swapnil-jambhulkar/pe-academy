@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 const navItems = [
   { label: "GCPE", href: "/gcpe" },
   { label: "PGP", href: "/pgp" },
+  { label: "Masterclass", href: "/masterclass" },
   { label: "Forum", href: "/guild" },
   { label: "Simulator", href: "/simulator" },
   { label: "About", href: "/about" },
@@ -74,7 +75,7 @@ export default function Header() {
             </div>
           </Link>
 
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
             {navItems.map((item) => (
               <Link
                 key={item.href}

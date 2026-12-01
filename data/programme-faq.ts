@@ -7,7 +7,7 @@ export const programmeFaqs = [
   {
     question: "Is the programme free?",
     answer:
-      "No. The Principal Programme is a paid programme. Tuition is confirmed at offer stage after your application is reviewed. The Day One Simulator and Forum resources are free.",
+      "No. GCPE and PGP are paid programmes. Tuition is confirmed at offer stage after your application is reviewed. The PE Masterclass, Day One Simulator, and Forum resources are free.",
   },
   {
     question: "Who should apply?",
