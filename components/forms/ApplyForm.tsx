@@ -43,6 +43,7 @@ export default function ApplyForm({ initialProgramme = "GCPE" }: { initialProgra
   });
   const programme = watch("programme");
   const isPrincipal = programme === "PGP";
+  const isApprenticeship = programme === "Apprenticeship";
 
   const onSubmit = async (data: ApplyFormData) => {
     setSubmitError(null);
@@ -96,6 +97,12 @@ export default function ApplyForm({ initialProgramme = "GCPE" }: { initialProgra
         Choose the programme first. Six weeks is the Apprenticeship, for students and early-career candidates. Twelve
         weeks is GCPE. Forty-eight weeks is PGP, for people who already execute deals. Every field is required.
       </p>
+      {isApprenticeship ? (
+        <p className="text-sm text-gray-800 leading-relaxed border border-gray-200 bg-gray-50 px-4 py-3">
+          Still studying? Put your university as the employer, and 0 if you have not worked on a deal. A few honest
+          sentences is enough on the two written answers.
+        </p>
+      ) : null}
 
       <fieldset>
         <legend className={labelClassName}>
@@ -189,12 +196,14 @@ export default function ApplyForm({ initialProgramme = "GCPE" }: { initialProgra
         </div>
         <div>
           <label htmlFor="currentRole" className={labelClassName}>
-            Current role <span className="text-red-600">*</span>
+            {isApprenticeship ? "Current role or year of study" : "Current role"}{" "}
+            <span className="text-red-600">*</span>
           </label>
           <input
             id="currentRole"
             type="text"
             required
+            placeholder={isApprenticeship ? "Final-year student, or audit associate" : undefined}
             className={inputClassName}
             {...register("currentRole", {
               required: "Current role is required",
@@ -208,12 +217,13 @@ export default function ApplyForm({ initialProgramme = "GCPE" }: { initialProgra
       <div className="grid sm:grid-cols-2 gap-5">
         <div>
           <label htmlFor="firm" className={labelClassName}>
-            Firm <span className="text-red-600">*</span>
+            {isApprenticeship ? "University or employer" : "Firm"} <span className="text-red-600">*</span>
           </label>
           <input
             id="firm"
             type="text"
             required
+            placeholder={isApprenticeship ? "Your university, or where you work" : undefined}
             className={inputClassName}
             {...register("firm", {
               required: "Firm is required",
@@ -224,7 +234,8 @@ export default function ApplyForm({ initialProgramme = "GCPE" }: { initialProgra
         </div>
         <div>
           <label htmlFor="yearsInDealRole" className={labelClassName}>
-            Years in a deal role <span className="text-red-600">*</span>
+            {isApprenticeship ? "Years of work experience" : "Years in a deal role"}{" "}
+            <span className="text-red-600">*</span>
           </label>
           <input
             id="yearsInDealRole"
@@ -232,7 +243,7 @@ export default function ApplyForm({ initialProgramme = "GCPE" }: { initialProgra
             inputMode="decimal"
             required
             className={inputClassName}
-            placeholder="0 if you have not worked on a deal yet"
+            placeholder={isApprenticeship ? "0 if you are still studying" : "0 if you have not worked on a deal yet"}
             {...register("yearsInDealRole", {
               required: "This field is required",
               validate: (value) => {
@@ -276,7 +287,10 @@ export default function ApplyForm({ initialProgramme = "GCPE" }: { initialProgra
 
       <div>
         <label htmlFor="sectorWhy" className={labelClassName}>
-          Which sector would you pursue and why? <span className="text-red-600">*</span>
+          {isApprenticeship
+            ? "Which kind of company would you want to study, and why?"
+            : "Which sector would you pursue and why?"}{" "}
+          <span className="text-red-600">*</span>
         </label>
         <textarea
           id="sectorWhy"

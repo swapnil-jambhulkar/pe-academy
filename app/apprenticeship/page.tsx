@@ -3,58 +3,36 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ProgrammeHero from "@/components/programme/ProgrammeHero";
-import { APPRENTICESHIP, formatNextCohortStart, GCPE, PAID_PROGRAMME_NOTE } from "@/lib/programmes";
+import ApprenticeshipFit from "@/components/programme/ApprenticeshipFit";
+import ApprenticeshipWeeks from "@/components/programme/ApprenticeshipWeeks";
+import ApprenticeshipWork from "@/components/programme/ApprenticeshipWork";
+import ApprenticeshipApplyBar from "@/components/programme/ApprenticeshipApplyBar";
+import {
+  APPRENTICESHIP,
+  formatNextCohortStart,
+  GCPE,
+  getNextCohortStartDate,
+  PAID_PROGRAMME_NOTE,
+} from "@/lib/programmes";
 
 export const dynamic = "force-dynamic";
 
-const weeks = [
-  {
-    week: "01",
-    title: "Lower-middle market buyout architecture",
-    body: "The same opening as GCPE. What a buyout is, one public company read as a principal would, then the first LBO workshop.",
-  },
-  {
-    week: "02",
-    title: "Forensic three-statement LBO",
-    body: "Build the model from the template. Finish it on a case. Then a review of whether it closes.",
-  },
-  {
-    week: "03",
-    title: "Commercial diligence",
-    body: "One industry. Who buys, who competes, and whether a fund should care. A short thesis, then a sourcing discussion.",
-  },
-  {
-    week: "04",
-    title: "The file",
-    body: "A live-style opportunity, the same kind of sprint GCPE uses in week four. A short screening memo: proceed, or pass.",
-  },
-  {
-    week: "05",
-    title: "Active diligence",
-    body: "The numbers and the market on that file. A weekly review. You see how the same file is read by someone who has done it before.",
-  },
-  {
-    week: "06",
-    title: "Where the file stands",
-    body: "Competition, the people, and a note on what you would do next. GCPE carries this file on to the investment committee in week eight.",
-  },
-] as const;
-
-const forYou = [
-  "You are a final-year student, or in the first years of audit, consulting, corporate finance, or a junior finance seat.",
-  "You can give eight to ten hours a week, including a weekend session.",
-  "You do not already have an investment banking seat, and you do not need one to start.",
+const pageLinks = [
+  { href: "#fit", label: "Is this you" },
+  { href: "#weeks", label: "The six weeks" },
+  { href: "#work", label: "What you finish" },
+  { href: "#apply", label: "Apply" },
 ];
 
-const notRequired = [
-  "A finished LBO model",
-  "An investment banking internship",
-  "A finance degree",
-];
+function followingStartLabel(): string {
+  const next = getNextCohortStartDate();
+  const after = new Date(next.getFullYear(), next.getMonth() + 1, 1);
+  return after.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+}
 
 export async function generateMetadata(): Promise<Metadata> {
   const nextCohort = formatNextCohortStart("long");
-  const description = `PE Apprenticeship: a six-week foundational programme for students and early-career candidates. First model, a sector note, and one file you present. Next cohort ${nextCohort}.`;
+  const description = `PE Apprenticeship: six weeks for students and early-career candidates. A first model, a short industry note, and a yes or no on one company. Next start ${nextCohort}. Twenty seats.`;
   return {
     title: "PE Apprenticeship | 6-Week Foundational Programme",
     description,
@@ -70,90 +48,82 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function ApprenticeshipPage() {
   const nextCohort = formatNextCohortStart("long");
+  const after = followingStartLabel();
 
   return (
-    <div>
+    <div className="pb-20">
       <ProgrammeHero
         current="apprenticeship"
         kicker="PE Apprenticeship"
-        title="Six-week foundational programme"
+        title="Six weeks. Your first buyout model."
         seats={APPRENTICESHIP.seats}
         snapshotLabel="Apprenticeship Cohort Snapshot"
         applyHref={`${APPRENTICESHIP.applySlug}#application`}
         applyLabel="Apply for the Apprenticeship"
         detailHref="#weeks"
-        detailLabel="See the six weeks"
+        detailLabel="Open the six weeks"
         paragraphs={[
-          "For students and early-career candidates. The opening six weeks of GCPE: a first LBO, a sector note, and one file.",
-          "Remote. Weekend sessions. Eight to ten hours a week. You do not need a finished model, or an investment banking seat.",
-          `Next cohort begins ${nextCohort}. Applications are read individually. ${PAID_PROGRAMME_NOTE}`,
+          "For students, and for people in the first years of work. You build a model, write a short note on one industry, and give a yes or no on one company.",
+          "Remote. Weekend sessions. Eight to ten hours a week. You do not need a finished model, a finance degree, or a banking internship.",
+          `The next group starts ${nextCohort}. Twenty seats. If you miss it, the next start is ${after}. ${PAID_PROGRAMME_NOTE}`,
         ]}
-      />
+      >
+        <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          {pageLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="text-gray-600 hover:text-black underline-offset-4 hover:underline"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      </ProgrammeHero>
 
-      <section className="py-16 md:py-20 bg-gray-50 border-b border-gray-200">
+      <section id="fit" className="py-16 md:py-20 bg-gray-50 border-b border-gray-200 scroll-mt-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
-          <div className="grid md:grid-cols-2 gap-10">
-            <div>
-              <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-3">Who it is for</p>
-              <h2 className="text-2xl sm:text-3xl font-heading font-bold text-black mb-6">
-                Early career. Or still a student.
-              </h2>
-              <ul className="space-y-3 text-gray-800 leading-relaxed">
-                {forYou.map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-3">Not required</p>
-              <h2 className="text-2xl sm:text-3xl font-heading font-bold text-black mb-6">You can start without these.</h2>
-              <ul className="space-y-3 text-gray-800 leading-relaxed">
-                {notRequired.map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ul>
-              <p className="mt-6 text-sm text-gray-600 leading-relaxed">
-                We do not place anyone, and we do not claim to. You leave with work you did: a model, a note, and a
-                recommendation.
-              </p>
-            </div>
-          </div>
+          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-3">Is this you</p>
+          <h2 className="text-3xl sm:text-4xl font-heading font-bold text-black mb-4">You can start from here.</h2>
+          <p className="text-base text-gray-700 leading-relaxed max-w-3xl mb-10">
+            Select the line that sounds like you.
+          </p>
+          <ApprenticeshipFit />
         </div>
       </section>
 
       <section id="weeks" className="py-16 md:py-20 bg-white border-b border-gray-200 scroll-mt-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-3">The six weeks</p>
-          <h2 className="text-2xl sm:text-3xl font-heading font-bold text-black mb-4">
-            The opening six weeks of GCPE.
-          </h2>
-          <p className="text-gray-700 leading-relaxed max-w-2xl mb-10">
-            Weeks one to six follow the Graduate Certificate. The twelve-week programme continues the same file through
-            structuring and the examination. This cohort stops at week six.
+          <h2 className="text-3xl sm:text-4xl font-heading font-bold text-black mb-4">Open a week.</h2>
+          <p className="text-base text-gray-700 leading-relaxed max-w-3xl mb-10">
+            Six steps. Plain language. The same opening as the longer programme, without the jargon. The group starts
+            together, and week 1 is the model the rest of the file sits on.
           </p>
-          <ol className="divide-y divide-gray-200 border-y border-gray-200">
-            {weeks.map((item) => (
-              <li key={item.week} className="grid sm:grid-cols-[4rem_1fr] gap-2 sm:gap-6 py-5">
-                <p className="font-mono text-sm text-gray-400">{item.week}</p>
-                <div>
-                  <h3 className="font-heading text-xl font-semibold text-black mb-1">{item.title}</h3>
-                  <p className="text-sm text-gray-700 leading-relaxed">{item.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <ApprenticeshipWeeks />
         </div>
       </section>
 
-      <section className="py-16 md:py-20 bg-gray-50 border-b border-gray-200">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
-          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-3">After six weeks</p>
+      <section id="work" className="py-16 md:py-20 bg-gray-50 border-b border-gray-200 scroll-mt-24">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-3">What you finish</p>
+          <h2 className="text-3xl sm:text-4xl font-heading font-bold text-black mb-4">Three pieces of work.</h2>
+          <p className="text-base text-gray-700 leading-relaxed max-w-3xl mb-10">
+            Not a certificate on the wall. Work you can open and talk through.
+          </p>
+          <ApprenticeshipWork />
+        </div>
+      </section>
+
+      <section className="py-16 md:py-20 bg-white border-b border-gray-200">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-3">If you want longer</p>
           <h2 className="text-2xl sm:text-3xl font-heading font-bold text-black mb-4">
-            GCPE is the longer technical sprint.
+            Twelve weeks is a separate application.
           </h2>
           <p className="text-gray-700 leading-relaxed mb-6">
-            The Apprenticeship is the start. {GCPE.shortName} is twelve weeks, for people who want the fuller technical
-            desk after this. {GCPE.name} is a separate application.
+            {GCPE.shortName} continues past week 6: more modelling, and a memorandum you defend. Start here if you are
+            new. Apply for {GCPE.shortName} only if you already want the longer desk.
           </p>
           <Link href={GCPE.slug} className="text-sm font-medium text-black underline underline-offset-4">
             Read {GCPE.shortName}
@@ -161,13 +131,18 @@ export default function ApprenticeshipPage() {
         </div>
       </section>
 
-      <section className="py-16 bg-black text-white">
+      <section id="apply" className="py-16 md:py-24 bg-black text-white scroll-mt-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-2xl text-center">
-          <h2 className="font-heading text-3xl sm:text-4xl mb-4">Apply for the six-week cohort.</h2>
-          <p className="text-white/75 leading-relaxed mb-8">
-            Next cohort: {nextCohort}. Applications are read individually. Most are declined. {PAID_PROGRAMME_NOTE}
+          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-white/50 mb-4">Next start</p>
+          <h2 className="font-heading text-3xl sm:text-5xl text-white mb-4">{nextCohort}. Twenty seats.</h2>
+          <p className="text-white/80 leading-relaxed mb-3">
+            The group starts together. If this start fills, or you wait, the next one is {after}.
           </p>
-          <Button className="bg-white text-black hover:bg-gray-100" asChild>
+          <p className="text-white/70 leading-relaxed mb-8">
+            You are not charged on this form. {PAID_PROGRAMME_NOTE} Applications are read one by one. Most are
+            declined.
+          </p>
+          <Button size="lg" className="bg-white text-black hover:bg-gray-100 font-bold" asChild>
             <Link href={`${APPRENTICESHIP.applySlug}#application`}>
               Apply for the Apprenticeship
               <ArrowRight className="ml-2 h-4 w-4" />
@@ -175,6 +150,7 @@ export default function ApprenticeshipPage() {
           </Button>
         </div>
       </section>
+      <ApprenticeshipApplyBar />
     </div>
   );
 }
