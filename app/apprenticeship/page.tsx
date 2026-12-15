@@ -7,6 +7,8 @@ import ApprenticeshipFit from "@/components/programme/ApprenticeshipFit";
 import ApprenticeshipWeeks from "@/components/programme/ApprenticeshipWeeks";
 import ApprenticeshipWork from "@/components/programme/ApprenticeshipWork";
 import ApprenticeshipApplyBar from "@/components/programme/ApprenticeshipApplyBar";
+import ApprenticeshipCampuses from "@/components/programme/ApprenticeshipCampuses";
+import ApprenticeshipReviews from "@/components/programme/ApprenticeshipReviews";
 import {
   APPRENTICESHIP,
   formatNextCohortStart,
@@ -21,6 +23,7 @@ const pageLinks = [
   { href: "#fit", label: "Is this you" },
   { href: "#weeks", label: "The six weeks" },
   { href: "#work", label: "What you finish" },
+  { href: "#cohorts", label: "Cohort 4" },
   { href: "#apply", label: "Apply" },
 ];
 
@@ -63,7 +66,7 @@ export default function ApprenticeshipPage() {
         detailHref="#weeks"
         detailLabel="Open the six weeks"
         paragraphs={[
-          "For students, and for people in the first years of work. You build a model, write a short note on one industry, and give a yes or no on one company.",
+          "This is cohort 4. For students, and for people in the first years of work. You build a model, write a short note on one industry, and give a yes or no on one company.",
           "Remote. Weekend sessions. Eight to ten hours a week. You do not need a finished model, a finance degree, or a banking internship.",
           `The next group starts ${nextCohort}. Twenty seats. If you miss it, the next start is ${after}. ${PAID_PROGRAMME_NOTE}`,
         ]}
@@ -115,7 +118,22 @@ export default function ApprenticeshipPage() {
         </div>
       </section>
 
-      <section className="py-16 md:py-20 bg-white border-b border-gray-200">
+      <section id="cohorts" className="py-16 md:py-20 bg-white border-b border-gray-200 scroll-mt-24">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-3">Cohort 4</p>
+          <h2 className="text-3xl sm:text-4xl font-heading font-bold text-black mb-4">
+            The first three cohorts have already run.
+          </h2>
+          <p className="text-base text-gray-700 leading-relaxed max-w-3xl mb-10">
+            Campuses represented in the first three cohorts. Names of the people are withheld.
+          </p>
+          <ApprenticeshipCampuses />
+          <h3 className="font-heading text-2xl font-semibold text-black mt-12 mb-6">From the earlier cohorts</h3>
+          <ApprenticeshipReviews />
+        </div>
+      </section>
+
+      <section className="py-16 md:py-20 bg-gray-50 border-b border-gray-200">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-3">If you want longer</p>
           <h2 className="text-2xl sm:text-3xl font-heading font-bold text-black mb-4">

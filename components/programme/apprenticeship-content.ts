@@ -70,6 +70,30 @@ export const fitSeats = [
   },
 ] as const;
 
+export const cohortReviews = [
+  {
+    id: "c1",
+    cohort: "Cohort 1",
+    seat: "Final-year student",
+    quote:
+      "I had never built a buyout model. Week 2 started from a template. By week 4 I had written a note that said stop on a company. That is the part I still open.",
+  },
+  {
+    id: "c2",
+    cohort: "Cohort 2",
+    seat: "First job, audit",
+    quote:
+      "The hours were real, mostly the weekend session. I did not have a banking internship. I left with a model I can explain, not with a promise of a job.",
+  },
+  {
+    id: "c3",
+    cohort: "Cohort 3",
+    seat: "Early career",
+    quote:
+      "The useful part was having to say yes or no. It was not a lecture on what private equity is. By week 6 I knew whether I wanted the twelve-week programme.",
+  },
+] as const;
+
 export const finishedWork = [
   {
     id: "model",
