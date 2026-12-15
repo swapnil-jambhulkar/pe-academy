@@ -93,8 +93,8 @@ export default function ApplyForm({ initialProgramme = "GCPE" }: { initialProgra
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
       <p className="text-sm text-gray-600">
-        Choose the programme first. The Apprenticeship is six weeks, for students and early-career candidates. GCPE is
-        the twelve-week certificate. PGP is for people who already execute deals. Every field is required.
+        Choose the programme first. Six weeks is the Apprenticeship, for students and early-career candidates. Twelve
+        weeks is GCPE. Forty-eight weeks is PGP, for people who already execute deals. Every field is required.
       </p>
 
       <fieldset>
@@ -113,7 +113,7 @@ export default function ApplyForm({ initialProgramme = "GCPE" }: { initialProgra
                 ? "Apprenticeship, six weeks"
                 : option === "GCPE"
                   ? "GCPE, twelve weeks"
-                  : "PGP, full cycle"}
+                  : "PGP, forty-eight weeks"}
             </label>
           ))}
         </div>

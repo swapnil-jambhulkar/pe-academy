@@ -24,11 +24,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://norlandacademy.com"),
   title: {
-    default: "Norland Academy | GCPE, PGP & Day One PE Training",
+    default: "Norland Academy | 6, 12, and 48 week PE programmes",
     template: "%s | Norland Academy",
   },
   description:
-    "Graduate Certificate in Private Equity (GCPE), 48-week PGP, and the Day One Analyst Simulator. Live deal execution from the Norland Capital pipeline.",
+    "Six-week PE Apprenticeship for students and early-career candidates. Twelve-week GCPE. Forty-eight week PGP.",
   keywords: [
     "graduate certificate private equity",
     "GCPE private equity",
@@ -61,9 +61,9 @@ export const metadata: Metadata = {
     apple: "/favicon.svg",
   },
   openGraph: {
-    title: "Norland Academy | GCPE, PGP & Day One PE Training",
+    title: "Norland Academy | 6, 12, and 48 week PE programmes",
     description:
-      "GCPE technical sprint, 48-week PGP institutional track, and free Day One Analyst Simulator. Training on live Norland Capital transactions.",
+      "Six-week PE Apprenticeship, twelve-week GCPE, and forty-eight week PGP. Start where you are.",
     type: "website",
     url: "https://norlandacademy.com",
     siteName: "Norland Academy",
@@ -79,9 +79,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Norland Academy | Work on Real PE Deals",
+    title: "Norland Academy | 6, 12, and 48 week PE programmes",
     description:
-      "Work on real PE deals from Norland Capital's pipeline. Get partner-level feedback. No IB required.",
+      "Six-week PE Apprenticeship, twelve-week GCPE, and forty-eight week PGP. A student starts at six weeks.",
     images: ["/og-image.svg"],
     creator: "@norlandcapital",
   },

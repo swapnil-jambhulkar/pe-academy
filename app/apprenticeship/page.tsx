@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { APPRENTICESHIP, formatNextCohortStart, GCPE, PAID_PROGRAMME_NOTE } from "@/lib/programmes";
+import { ProgrammeSteps } from "@/components/sections/ProgrammeChooser";
 
 export const dynamic = "force-dynamic";
 
@@ -80,6 +81,9 @@ export default function ApprenticeshipPage() {
           <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl leading-[1.05] mb-5 max-w-4xl">
             Six weeks. The first model. One file you defend.
           </h1>
+          <div className="mb-8 max-w-3xl">
+            <ProgrammeSteps current="apprenticeship" />
+          </div>
           <p className="text-base sm:text-lg text-gray-800 leading-relaxed mb-3 max-w-2xl">
             The PE Apprenticeship is the foundational programme for students and early-career candidates. It is not a
             lecture series, and it is not a placement scheme.

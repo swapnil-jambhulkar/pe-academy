@@ -26,7 +26,7 @@ export const NEXT_COHORT_START = formatNextCohortStart("long");
 
 export const ACADEMY_SHARED = {
   intro:
-    "Three programmes. The PE Apprenticeship is six weeks, for students and early-career candidates. GCPE is a twelve-week technical sprint. PGP is the full cycle, for people who already execute deals. None of them is a lecture course.",
+    "Three programmes, in order. Six weeks is the PE Apprenticeship, for students and early-career candidates. Twelve weeks is GCPE, the technical sprint. Forty-eight weeks is PGP, for people who already execute deals. None of them is a lecture course.",
   outcomes: [
     {
       title: "Work you do",
@@ -51,6 +51,7 @@ export const APPRENTICESHIP = {
   shortName: "Apprenticeship",
   name: "PE Apprenticeship",
   fullName: "PE Apprenticeship · 6-Week Foundational Programme",
+  weeks: 6,
   duration: "Six weeks",
   formatLabel: "6-Week Foundational Programme",
   seats: 20,
@@ -70,6 +71,7 @@ export const GCPE = {
   shortName: "GCPE",
   name: "Graduate Certificate in Private Equity",
   fullName: "GCPE · Graduate Certificate in Private Equity",
+  weeks: 12,
   duration: "Twelve weeks",
   formatLabel: "12-Week Sprint",
   seats: 10,
@@ -92,6 +94,7 @@ export const PGP = {
   shortName: "PGP",
   name: "Post-Graduate Programme",
   fullName: "PGP · Post-Graduate Programme",
+  weeks: 48,
   duration: "Forty-eight weeks",
   formatLabel: "48-Week Full-Cycle Track",
   seats: null as number | null,

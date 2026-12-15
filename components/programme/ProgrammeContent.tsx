@@ -6,6 +6,7 @@ import { committee } from "@/data/committee";
 import { CommitteeCards } from "@/components/programme/SeatCards";
 import CurriculumSchedule from "@/components/programme/CurriculumSchedule";
 import Reveal from "@/components/ui/reveal";
+import { ProgrammeSteps } from "@/components/sections/ProgrammeChooser";
 
 const pageLinks = [
   { href: "#pillars", label: "Signature" },
@@ -17,7 +18,7 @@ const pageLinks = [
 ];
 
 const formatFacts = [
-  { label: "Duration", value: "Twelve weeks" },
+  { label: "Duration", value: "Forty-eight weeks" },
   { label: "Seats", value: "Five" },
   { label: "Hours / week", value: "10 to 12" },
   { label: "Applications", value: "Open now" },
@@ -91,12 +92,15 @@ export default function ProgrammeContent() {
             </p>
             <div className="mb-5 flex flex-wrap items-center gap-3">
               <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl leading-[1.05] max-w-4xl">
-                Twelve weeks. Five seats. One live defence.
+                Forty-eight weeks. Five seats. One live defence.
               </h1>
             </div>
             <div className="mb-5 inline-flex items-center gap-2 border border-gray-300 bg-gray-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-black">
               <span className="pgp-live-dot h-1.5 w-1.5 shrink-0 rounded-full bg-black" aria-hidden />
               Live cohort
+            </div>
+            <div className="mb-6 max-w-3xl">
+              <ProgrammeSteps current="pgp" />
             </div>
             <p className="text-base sm:text-lg text-gray-800 leading-relaxed mb-3 max-w-2xl">
               Source a proprietary £5 to £30 million UK target, structure the deal, and defend it to a voting
@@ -246,9 +250,16 @@ export default function ProgrammeContent() {
                   ))}
                 </ul>
                 <p className="mt-4 text-sm leading-relaxed text-gray-500">
-                  If that describes you, try the Day One Simulator first. It is free and tests judgment under time
-                  pressure.
+                  Students and early-career candidates start with the six-week PE Apprenticeship. The Day One Simulator
+                  is free if you want to test judgment under time pressure first.
                 </p>
+                <Link
+                  href="/apprenticeship"
+                  className="mt-3 mr-5 inline-flex items-center text-sm font-medium text-black underline-offset-4 hover:underline"
+                >
+                  Read the Apprenticeship
+                  <ArrowRight className="ml-1.5 h-3.5 w-3.5" aria-hidden />
+                </Link>
                 <Link
                   href="/simulator"
                   className="mt-3 inline-flex items-center text-sm font-medium text-black underline-offset-4 hover:underline"

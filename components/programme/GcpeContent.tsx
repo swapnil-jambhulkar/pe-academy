@@ -37,6 +37,7 @@ import {
   GCPE,
   PAID_PROGRAMME_NOTE,
 } from "@/lib/programmes";
+import { ProgrammeSteps } from "@/components/sections/ProgrammeChooser";
 
 // 12-Week GCPE Curriculum
 const fullCurriculum = [
@@ -260,15 +261,16 @@ export function GcpeContent() {
   return (
     <div>
       {/* Hero Section - Program Availability */}
-      <section className="min-h-screen flex items-center pt-28 pb-20 bg-white text-black border-b border-gray-200">
+      <section className="flex items-start pt-28 pb-20 bg-white text-black border-b border-gray-200">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
           <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-12 items-start">
             <div>
+              <div className="mb-8 max-w-xl">
+                <ProgrammeSteps current="gcpe" />
+              </div>
               <p className="text-xs tracking-[0.2em] uppercase text-black font-semibold mb-4">GCPE</p>
-              <h1 className="font-heading text-5xl md:text-6xl lg:text-7xl leading-[1.02] mb-6 text-black">
-                Graduate Certificate in
-                <br />
-                Private Equity
+              <h1 className="font-heading text-5xl md:text-6xl lg:text-7xl leading-[1.02] mb-6 text-black text-balance">
+                Graduate Certificate in Private Equity
               </h1>
               <p className="text-base text-gray-800 leading-relaxed mb-4 max-w-3xl">
                 A 12-week technical sprint built around real deal execution. You work through pipeline transactions,

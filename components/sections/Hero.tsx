@@ -1,7 +1,4 @@
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
-import { PROGRAMME } from "@/lib/programmes";
+import ProgrammeChooser from "@/components/sections/ProgrammeChooser";
 import HeroVideo from "@/components/sections/HeroVideo";
 
 const HERO_VIDEO = "/videos/hero-ic-committee.mp4";
@@ -11,12 +8,12 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-[85vh] border-b border-gray-200 overflow-hidden scroll-mt-24 bg-white text-black"
+      className="relative border-b border-gray-200 overflow-hidden scroll-mt-24 bg-white text-black"
     >
       <link rel="preload" as="image" href={HERO_POSTER} fetchPriority="high" />
       <link rel="preload" as="video" href={HERO_VIDEO} type="video/mp4" fetchPriority="high" />
 
-      <div className="grid min-h-[85vh] lg:grid-cols-2">
+      <div className="grid lg:grid-cols-2">
         <div className="relative flex items-center pt-28 pb-16 lg:pb-20">
           <div
             aria-hidden
@@ -30,46 +27,15 @@ export default function Hero() {
           <div aria-hidden className="pointer-events-none absolute left-0 top-28 bottom-16 lg:bottom-20 w-1 bg-black" />
 
           <div className="container mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 max-w-2xl relative">
-            <div className="inline-flex flex-wrap items-center gap-3 mb-6">
-              <span className="border border-black bg-black text-white px-3 py-1 text-xs font-bold tracking-[0.2em] uppercase">
-                {PROGRAMME.shortName}
-              </span>
-              <span className="text-xs tracking-[0.16em] uppercase text-gray-500 font-semibold">
-                {PROGRAMME.name}
-              </span>
-            </div>
-            <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mb-6 text-balance">
-              You have executed deals and never owned one.
+            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-4">Three programmes</p>
+            <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mb-4 text-balance">
+              Six, twelve, or forty-eight weeks.
             </h1>
             <p className="text-base sm:text-lg text-gray-800 leading-relaxed mb-8 max-w-xl">
-              Source a proprietary £5 to £30 million UK target, structure the deal, and defend it to a voting
-              investment committee.
+              Select one. A student or someone early in their career starts at six weeks. The other two are the longer
+              desks.
             </p>
-            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-gray-500 mb-8">
-              <span>{PROGRAMME.duration}</span>
-              <span className="hidden sm:inline text-gray-300">|</span>
-              <span>{PROGRAMME.seats} seats</span>
-              <span className="hidden sm:inline text-gray-300">|</span>
-              <span>By application</span>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Button
-                className="bg-black text-white hover:bg-gray-900 transition-transform hover:-translate-y-0.5"
-                asChild
-              >
-                <Link href={PROGRAMME.slug}>
-                  Read the PGP
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-              <Button
-                variant="outline"
-                className="border-black text-black hover:bg-gray-100 hover:text-black"
-                asChild
-              >
-                <Link href="/apprenticeship">Breaking in? The Apprenticeship</Link>
-              </Button>
-            </div>
+            <ProgrammeChooser />
           </div>
         </div>
 
