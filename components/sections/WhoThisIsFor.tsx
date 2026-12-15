@@ -64,16 +64,16 @@ const otherPaths = [
   {
     seat: "A",
     role: "Breaking in",
-    line: "PGP is not an entry programme. GCPE is the twelve-week certificate. Apply there.",
-    href: "/apply?track=gcpe",
-    cta: "Apply for GCPE",
+    line: "PGP is not an entry programme. The PE Apprenticeship is six weeks, for students and early-career candidates.",
+    href: "/apprenticeship",
+    cta: "Read the Apprenticeship",
   },
   {
     seat: "B",
     role: "Need the model taught",
-    line: "PGP assumes you can build an LBO unaided. GCPE is the technical sprint.",
-    href: "/apply?track=gcpe",
-    cta: "Apply for GCPE",
+    line: "PGP assumes you can build an LBO unaided. The Apprenticeship teaches the first model.",
+    href: "/apply?track=apprenticeship",
+    cta: "Apply for the Apprenticeship",
   },
   {
     seat: "C",

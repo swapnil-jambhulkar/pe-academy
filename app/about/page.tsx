@@ -47,6 +47,14 @@ export default function AboutPage() {
           <h2 className="text-2xl sm:text-3xl font-heading font-bold text-black mb-6">What we offer</h2>
           <ul className="space-y-4 text-gray-800 leading-relaxed list-disc pl-5">
             <li>
+              <span className="font-semibold text-black">PE Apprenticeship</span>: a six-week foundational programme
+              for students and early-career candidates
+            </li>
+            <li>
+              <span className="font-semibold text-black">GCPE</span>: a twelve-week technical sprint, after the
+              foundation or for candidates who already want the longer desk
+            </li>
+            <li>
               <span className="font-semibold text-black">The Principal Programme</span>: a selective twelve week cohort
               for professionals who have executed deals and never owned one
             </li>

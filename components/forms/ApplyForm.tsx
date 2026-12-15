@@ -42,7 +42,7 @@ export default function ApplyForm({ initialProgramme = "GCPE" }: { initialProgra
     defaultValues: { programme: initialProgramme },
   });
   const programme = watch("programme");
-  const isGcpe = programme !== "PGP";
+  const isPrincipal = programme === "PGP";
 
   const onSubmit = async (data: ApplyFormData) => {
     setSubmitError(null);
@@ -93,8 +93,8 @@ export default function ApplyForm({ initialProgramme = "GCPE" }: { initialProgra
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
       <p className="text-sm text-gray-600">
-        Choose the programme first. GCPE is the twelve-week certificate if you are breaking in. PGP is for people who
-        already execute deals. Every field is required.
+        Choose the programme first. The Apprenticeship is six weeks, for students and early-career candidates. GCPE is
+        the twelve-week certificate. PGP is for people who already execute deals. Every field is required.
       </p>
 
       <fieldset>
@@ -107,9 +107,13 @@ export default function ApplyForm({ initialProgramme = "GCPE" }: { initialProgra
               <input
                 type="radio"
                 value={option}
-                {...register("programme", { required: "Select GCPE or PGP" })}
+                {...register("programme", { required: "Select a programme" })}
               />
-              {option === "GCPE" ? "GCPE, twelve weeks" : "PGP, full cycle"}
+              {option === "Apprenticeship"
+                ? "Apprenticeship, six weeks"
+                : option === "GCPE"
+                  ? "GCPE, twelve weeks"
+                  : "PGP, full cycle"}
             </label>
           ))}
         </div>
@@ -294,9 +298,9 @@ export default function ApplyForm({ initialProgramme = "GCPE" }: { initialProgra
 
       <div>
         <label htmlFor="transactionReflection" className={labelClassName}>
-          {isGcpe
-            ? "Describe one piece of work, or one company you have studied, and what you would do if the decision were yours"
-            : "Describe one transaction you worked on and what you would do differently as the principal"}{" "}
+          {isPrincipal
+            ? "Describe one transaction you worked on and what you would do differently as the principal"
+            : "Describe one piece of work, or one company you have studied, and what you would do if the decision were yours"}{" "}
           <span className="text-red-600">*</span>
         </label>
         <textarea
@@ -321,9 +325,11 @@ export default function ApplyForm({ initialProgramme = "GCPE" }: { initialProgra
 
       <fieldset>
         <legend className={labelClassName}>
-          {isGcpe
-            ? "Can you commit eight to ten hours a week for twelve weeks?"
-            : "Can you commit ten to twelve hours a week?"}{" "}
+          {programme === "Apprenticeship"
+            ? "Can you commit eight to ten hours a week for six weeks?"
+            : programme === "PGP"
+              ? "Can you commit ten to twelve hours a week?"
+              : "Can you commit eight to ten hours a week for twelve weeks?"}{" "}
           <span className="text-red-600">*</span>
         </legend>
         <div className="flex flex-wrap gap-6 mt-2">

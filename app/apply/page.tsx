@@ -6,6 +6,7 @@ import ApplyForm from "@/components/forms/ApplyForm";
 import {
   ACADEMY_SHARED,
   formatNextCohortStart,
+  APPRENTICESHIP,
   GCPE,
   PAID_PROGRAMME_NOTE,
   PGP,
@@ -15,12 +16,14 @@ import type { ApplyProgramme } from "@/lib/schemas/apply";
 export const dynamic = "force-dynamic";
 
 function selectedTrack(value: string | undefined): ApplyProgramme {
-  return value === "pgp" ? "PGP" : "GCPE";
+  if (value === "pgp") return "PGP";
+  if (value === "apprenticeship") return "Apprenticeship";
+  return "GCPE";
 }
 
 export async function generateMetadata(): Promise<Metadata> {
   const nextCohort = formatNextCohortStart("long");
-  const description = `Apply to Norland Academy. GCPE is the twelve-week certificate if you are breaking in. PGP is the full-cycle track if you already execute deals. Next cohort ${nextCohort}.`;
+  const description = `Apply to Norland Academy. The PE Apprenticeship is the six-week foundation for students and early-career candidates. GCPE is twelve weeks. PGP is the full-cycle track. Next cohort ${nextCohort}.`;
   return {
     title: "Apply",
     description,
@@ -35,6 +38,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const tracks = [
+  {
+    programme: APPRENTICESHIP,
+    capacity: `${APPRENTICESHIP.seats} seats. Students and early-career candidates.`,
+  },
   {
     programme: GCPE,
     capacity: `${GCPE.seats} seats. High-touch, partner-level feedback.`,
@@ -74,11 +81,11 @@ export default async function ApplyPage({
       <section className="py-12 md:py-16 bg-gray-50 border-b border-gray-200">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-3">Choose your track</p>
-          <h2 className="text-2xl sm:text-3xl font-heading font-bold text-black mb-8">Two pathways</h2>
+          <h2 className="text-2xl sm:text-3xl font-heading font-bold text-black mb-8">Three pathways</h2>
 
-          <div className="grid md:grid-cols-2 gap-4 md:gap-6">
+          <div className="grid lg:grid-cols-3 gap-4 md:gap-6">
             {tracks.map(({ programme, capacity }) => (
-              <article key={programme.id} className="border border-gray-200 bg-white p-6 md:p-8 h-full">
+              <article key={programme.id} className="border border-gray-200 bg-white p-6 md:p-8 h-full flex flex-col">
                 <p className="text-xs font-semibold tracking-[0.16em] uppercase text-gray-500 mb-2">
                   {programme.shortName}
                 </p>
@@ -105,7 +112,7 @@ export default async function ApplyPage({
                     <dd className="text-gray-700">{capacity}</dd>
                   </div>
                 </dl>
-                <div className="mt-6 flex flex-wrap items-center gap-4">
+                <div className="mt-auto pt-6 flex flex-wrap items-center gap-4">
                   <Button className="bg-black text-white hover:bg-gray-900" asChild>
                     <Link href={`${programme.applySlug}#application`}>
                       Apply for {programme.shortName}
@@ -128,7 +135,7 @@ export default async function ApplyPage({
       <section className="py-12 md:py-16 bg-white border-b border-gray-200">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-3">
-            Across both programmes
+            Across the programmes
           </p>
           <h2 className="text-2xl sm:text-3xl font-heading font-bold text-black mb-8">What you get</h2>
           <ul className="space-y-4">

@@ -7,12 +7,12 @@ export const programmeFaqs = [
   {
     question: "Is the programme free?",
     answer:
-      "No. The Principal Programme is a paid programme. Tuition is confirmed at offer stage after your application is reviewed. The Day One Simulator and Forum resources are free.",
+      "No. The PE Apprenticeship, GCPE, and the Principal Programme are paid. Tuition is confirmed at offer stage after your application is reviewed. The Day One Simulator and Forum resources are free.",
   },
   {
     question: "Who should apply?",
     answer:
-      "Professionals with three to eight years in transaction services, investment banking, corporate development, or strategy consulting who can build an LBO model unaided and have never owned a deal end to end. This is not for students, recent graduates, or anyone who needs modelling taught from first principles.",
+      "The Principal Programme is for professionals with three to eight years in transaction services, investment banking, corporate development, or strategy consulting who can build an LBO model unaided and have never owned a deal end to end. Students and early-career candidates start with the PE Apprenticeship.",
   },
   {
     question: "What is the admissions process?",
@@ -22,7 +22,7 @@ export const programmeFaqs = [
   {
     question: "What is the weekly time commitment?",
     answer:
-      "Ten to twelve hours per week including live sessions, preparation, and written deliverables due before each session. You must confirm this commitment on the application form.",
+      "The PE Apprenticeship is eight to ten hours a week for six weeks. GCPE is eight to ten hours a week for twelve weeks. The Principal Programme is ten to twelve hours a week, including live sessions and written work due before each session.",
   },
   {
     question: "What if I miss a live session?",

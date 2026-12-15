@@ -62,8 +62,12 @@ export default function Hero() {
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
-              <Button variant="outline" className="border-black text-black hover:bg-gray-100" asChild>
-                <Link href="/gcpe">Breaking in? Start with GCPE</Link>
+              <Button
+                variant="outline"
+                className="border-black text-black hover:bg-gray-100 hover:text-black"
+                asChild
+              >
+                <Link href="/apprenticeship">Breaking in? The Apprenticeship</Link>
               </Button>
             </div>
           </div>

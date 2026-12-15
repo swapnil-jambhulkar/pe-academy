@@ -26,25 +26,40 @@ export const NEXT_COHORT_START = formatNextCohortStart("long");
 
 export const ACADEMY_SHARED = {
   intro:
-    "Join a selective group of professionals mastering institutional private equity execution. Training is structured as two intensive pathways. Neither is an academic course. Both are live-fire deal desks based on actual pipeline transactions.",
+    "Three programmes. The PE Apprenticeship is six weeks, for students and early-career candidates. GCPE is a twelve-week technical sprint. PGP is the full cycle, for people who already execute deals. None of them is a lecture course.",
   outcomes: [
     {
-      title: "Real deals, not case studies",
-      body: "Work directly on live pipeline transactions.",
+      title: "Work you do",
+      body: "A model, a written note, and a recommendation you present.",
     },
     {
-      title: "Partner-level review",
-      body: "Direct feedback on your models and memoranda.",
+      title: "A review of that work",
+      body: "Feedback on the file. Not a mark on a lecture.",
     },
     {
-      title: "Proof of real work",
-      body: "A tangible portfolio of deal execution for interviews.",
-    },
-    {
-      title: "Inside access",
-      body: "Office hours, mock interviews, and direct mentorship.",
+      title: "No placement",
+      body: "You leave with the work. We do not place anyone, and we do not claim to.",
     },
   ],
+} as const;
+
+/** PE Apprenticeship: 6-week foundational programme for students and early-career candidates. */
+export const APPRENTICESHIP = {
+  id: "apprenticeship",
+  slug: "/apprenticeship",
+  applySlug: "/apply?track=apprenticeship",
+  shortName: "Apprenticeship",
+  name: "PE Apprenticeship",
+  fullName: "PE Apprenticeship · 6-Week Foundational Programme",
+  duration: "Six weeks",
+  formatLabel: "6-Week Foundational Programme",
+  seats: 20,
+  tagline: "For students and early-career candidates. The work starts here.",
+  admissionsNote: "Twenty seats. By application.",
+  focus:
+    "What private equity is, a first LBO, a short sector note, and one file you screen and present.",
+  outcome:
+    "A first model, a written thesis, and a recommendation you have defended. Not a placement.",
 } as const;
 
 /** GCPE: 12-week technical sprint. */
