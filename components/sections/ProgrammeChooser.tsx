@@ -58,19 +58,19 @@ const stepIndex = (id: StepId) => steps.findIndex((step) => step.id === id);
 
 function ProgrammeDetail({ step }: { step: (typeof steps)[number] }) {
   return (
-    <div aria-live="polite" className="mt-3 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
-      <p className="text-sm text-gray-700 leading-snug sm:flex-1">
-        <span className="font-heading font-semibold text-black">{step.name}. </span>
-        {step.who} {step.facts}
-      </p>
-      <div className="flex flex-wrap gap-2 shrink-0">
-        <Button size="sm" className="bg-black text-white hover:bg-gray-900" asChild>
+    <div aria-live="polite" className="mt-6 border border-black bg-white p-6 md:p-8">
+      <p className="text-[10px] font-semibold tracking-[0.16em] uppercase text-gray-500 mb-2">{step.place}</p>
+      <h3 className="font-heading text-2xl font-semibold text-black mb-3">{step.name}</h3>
+      <p className="text-base text-gray-700 leading-relaxed max-w-3xl">{step.who}</p>
+      <p className="mt-2 text-sm text-gray-600 leading-relaxed max-w-3xl">{step.facts}</p>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <Button className="bg-black text-white hover:bg-gray-900" asChild>
           <Link href={step.apply}>
             {step.applyLabel}
             <ArrowRight className="ml-2 h-4 w-4" />
           </Link>
         </Button>
-        <Button size="sm" variant="outline" className="border-black text-black hover:bg-gray-100 hover:text-black" asChild>
+        <Button variant="outline" className="border-black text-black hover:bg-gray-100 hover:text-black" asChild>
           <Link href={step.href}>{step.read}</Link>
         </Button>
       </div>
@@ -96,7 +96,7 @@ export default function ProgrammeChooser() {
       <div
         role="radiogroup"
         aria-label="Three programmes, in order"
-        className="grid grid-cols-3 gap-2 sm:gap-3"
+        className="grid grid-cols-1 sm:grid-cols-3 gap-3"
         onKeyDown={(event) => {
           const next = moveSelection(selected, event.key);
           if (!next) return;
@@ -117,15 +117,18 @@ export default function ProgrammeChooser() {
               tabIndex={on ? 0 : -1}
               onClick={() => setSelected(step.id)}
               className={cn(
-                "border px-2 py-3 sm:px-4 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2",
-                on ? "border-black bg-black text-white" : "border-gray-200 bg-white text-black hover:border-black"
+                "border bg-white p-5 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2",
+                on
+                  ? "border-black shadow-[4px_4px_0_0_#000] -translate-y-0.5"
+                  : "border-gray-200 hover:border-black"
               )}
             >
-              <p className="font-heading text-3xl sm:text-4xl tabular-nums leading-none">{step.weeks}</p>
-              <p className={cn("mt-1 text-[10px] uppercase tracking-[0.16em]", on ? "text-white/70" : "text-gray-500")}>
-                weeks
+              <p className="font-mono text-[10px] tracking-[0.16em] uppercase text-gray-400 mb-3">
+                {String(index + 1).padStart(2, "0")}
               </p>
-              <p className="mt-1 text-xs sm:text-sm font-medium leading-snug">{step.place}</p>
+              <p className="font-heading text-4xl tabular-nums leading-none text-black">{step.weeks}</p>
+              <p className="mt-2 text-[10px] uppercase tracking-[0.16em] text-gray-500">weeks</p>
+              <p className="mt-3 font-heading text-lg font-semibold leading-snug text-black">{step.place}</p>
               <span className="sr-only">
                 {step.name}. Step {index + 1} of 3.
               </span>
