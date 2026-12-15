@@ -24,20 +24,18 @@ export default function Home() {
       <ScrollProgress />
       <SectionRail />
       <Hero />
-      <section id="programmes" className="py-16 md:py-20 bg-gray-50 border-b border-gray-200 scroll-mt-24">
+      <CohortTicker />
+      <section id="programmes" className="py-8 md:py-10 bg-gray-50 border-b border-gray-200 scroll-mt-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
-          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-3">Three programmes</p>
-          <h2 className="text-3xl sm:text-4xl font-heading font-bold text-black mb-3">
-            Six, twelve, or forty-eight weeks.
-          </h2>
-          <p className="text-base text-gray-700 leading-relaxed max-w-3xl mb-8">
-            Select one. A student or someone early in their career starts at six weeks. The other two are the longer
-            desks.
-          </p>
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-4">
+            <h2 className="text-2xl sm:text-3xl font-heading font-bold text-black">
+              Six, twelve, or forty-eight weeks.
+            </h2>
+            <p className="text-sm text-gray-600">A student starts at six weeks.</p>
+          </div>
           <ProgrammeChooser />
         </div>
       </section>
-      <CohortTicker />
       <WhoThisIsFor />
       <WhatIsMissing />
       <ProgrammeArc />

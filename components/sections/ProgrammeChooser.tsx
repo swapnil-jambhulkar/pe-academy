@@ -56,25 +56,21 @@ type StepId = (typeof steps)[number]["id"];
 
 const stepIndex = (id: StepId) => steps.findIndex((step) => step.id === id);
 
-function ProgrammeDetail({ step, index }: { step: (typeof steps)[number]; index: number }) {
+function ProgrammeDetail({ step }: { step: (typeof steps)[number] }) {
   return (
-    <div aria-live="polite" className="mt-5 border border-black bg-white p-5 sm:p-6">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-gray-500 mb-2">
-        {String(index + 1).padStart(2, "0")} of 03 · {step.place}
+    <div aria-live="polite" className="mt-3 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
+      <p className="text-sm text-gray-700 leading-snug sm:flex-1">
+        <span className="font-heading font-semibold text-black">{step.name}. </span>
+        {step.who} {step.facts}
       </p>
-      <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-black mb-3">{step.name}</h2>
-      <p className="text-sm sm:text-base text-gray-800 leading-relaxed mb-2">{step.who}</p>
-      <p className="text-sm text-gray-700 leading-relaxed mb-3">{step.work}</p>
-      <p className="text-sm text-gray-600 leading-relaxed">{step.facts}</p>
-      <p className="text-sm text-gray-600 leading-relaxed mt-1">{step.note}</p>
-      <div className="mt-5 flex flex-wrap gap-3">
-        <Button className="bg-black text-white hover:bg-gray-900" asChild>
+      <div className="flex flex-wrap gap-2 shrink-0">
+        <Button size="sm" className="bg-black text-white hover:bg-gray-900" asChild>
           <Link href={step.apply}>
             {step.applyLabel}
             <ArrowRight className="ml-2 h-4 w-4" />
           </Link>
         </Button>
-        <Button variant="outline" className="border-black text-black hover:bg-gray-100 hover:text-black" asChild>
+        <Button size="sm" variant="outline" className="border-black text-black hover:bg-gray-100 hover:text-black" asChild>
           <Link href={step.href}>{step.read}</Link>
         </Button>
       </div>
@@ -94,7 +90,6 @@ function moveSelection(current: StepId, key: string): StepId | null {
 export default function ProgrammeChooser() {
   const [selected, setSelected] = useState<StepId>("apprenticeship");
   const active = steps[stepIndex(selected)];
-  const fill = `${((stepIndex(selected) + 1) / steps.length) * 100}%`;
 
   return (
     <div>
@@ -122,20 +117,15 @@ export default function ProgrammeChooser() {
               tabIndex={on ? 0 : -1}
               onClick={() => setSelected(step.id)}
               className={cn(
-                "border px-2 py-3 sm:px-4 sm:py-4 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2",
+                "border px-2 py-3 sm:px-4 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2",
                 on ? "border-black bg-black text-white" : "border-gray-200 bg-white text-black hover:border-black"
               )}
             >
               <p className="font-heading text-3xl sm:text-4xl tabular-nums leading-none">{step.weeks}</p>
-              <p
-                className={cn(
-                  "mt-1 text-[10px] sm:text-xs uppercase tracking-[0.16em]",
-                  on ? "text-white/70" : "text-gray-500"
-                )}
-              >
+              <p className={cn("mt-1 text-[10px] uppercase tracking-[0.16em]", on ? "text-white/70" : "text-gray-500")}>
                 weeks
               </p>
-              <p className="mt-2 text-xs sm:text-sm font-medium leading-snug">{step.place}</p>
+              <p className="mt-1 text-xs sm:text-sm font-medium leading-snug">{step.place}</p>
               <span className="sr-only">
                 {step.name}. Step {index + 1} of 3.
               </span>
@@ -143,10 +133,7 @@ export default function ProgrammeChooser() {
           );
         })}
       </div>
-      <div className="mt-3 h-px bg-gray-200" aria-hidden>
-        <div className="h-px bg-black transition-[width] duration-300" style={{ width: fill }} />
-      </div>
-      <ProgrammeDetail step={active} index={stepIndex(selected)} />
+      <ProgrammeDetail step={active} />
     </div>
   );
 }
