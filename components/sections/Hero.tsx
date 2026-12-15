@@ -7,6 +7,15 @@ import HeroVideo from "@/components/sections/HeroVideo";
 const HERO_VIDEO = "/videos/hero-ic-committee.mp4";
 const HERO_POSTER = "/videos/hero-ic-committee.jpg";
 
+const pageLinks = [
+  { href: "#cohort", label: "Cohort" },
+  { href: "#programmes", label: "Programmes" },
+  { href: "#audience", label: "Audience" },
+  { href: "#outcomes", label: "Outcomes" },
+  { href: "#committee", label: "Committee" },
+  { href: "#apply", label: "Apply" },
+];
+
 export default function Hero() {
   return (
     <section
@@ -70,6 +79,17 @@ export default function Hero() {
                 <Link href="/apprenticeship">Breaking in? The Apprenticeship</Link>
               </Button>
             </div>
+            <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              {pageLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="text-gray-600 hover:text-black underline-offset-4 hover:underline"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
           </div>
         </div>
 
