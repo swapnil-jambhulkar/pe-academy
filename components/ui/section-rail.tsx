@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 
 const sections = [
   { id: "hero", label: "Start" },
+  { id: "programmes", label: "Programmes" },
   { id: "cohort", label: "Cohort" },
   { id: "audience", label: "Audience" },
   { id: "gap", label: "The gap" },

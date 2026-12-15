@@ -26,25 +26,41 @@ export const NEXT_COHORT_START = formatNextCohortStart("long");
 
 export const ACADEMY_SHARED = {
   intro:
-    "Join a selective group of professionals mastering institutional private equity execution. Training is structured as two intensive pathways. Neither is an academic course. Both are live-fire deal desks based on actual pipeline transactions.",
+    "Three programmes, in order. Six weeks is the PE Apprenticeship, for students and early-career candidates. Twelve weeks is GCPE, the technical sprint. Forty-eight weeks is PGP, for people who already execute deals. None of them is a lecture course.",
   outcomes: [
     {
-      title: "Real deals, not case studies",
-      body: "Work directly on live pipeline transactions.",
+      title: "Work you do",
+      body: "A model, a written note, and a recommendation you present.",
     },
     {
-      title: "Partner-level review",
-      body: "Direct feedback on your models and memoranda.",
+      title: "A review of that work",
+      body: "Feedback on the file. Not a mark on a lecture.",
     },
     {
-      title: "Proof of real work",
-      body: "A tangible portfolio of deal execution for interviews.",
-    },
-    {
-      title: "Inside access",
-      body: "Office hours, mock interviews, and direct mentorship.",
+      title: "No placement",
+      body: "You leave with the work. We do not place anyone, and we do not claim to.",
     },
   ],
+} as const;
+
+/** PE Apprenticeship: 6-week foundational programme for students and early-career candidates. */
+export const APPRENTICESHIP = {
+  id: "apprenticeship",
+  slug: "/apprenticeship",
+  applySlug: "/apply?track=apprenticeship",
+  shortName: "Apprenticeship",
+  name: "PE Apprenticeship",
+  fullName: "PE Apprenticeship · 6-Week Foundational Programme",
+  weeks: 6,
+  duration: "Six weeks",
+  formatLabel: "6-Week Foundational Programme",
+  seats: 20,
+  tagline: "For students and early-career candidates. The work starts here.",
+  admissionsNote: "Twenty seats. By application.",
+  focus:
+    "The opening six weeks of GCPE: buyout architecture, a first LBO, commercial diligence, and one file.",
+  outcome:
+    "A first model, a written thesis, and a recommendation you have defended. Not a placement.",
 } as const;
 
 /** GCPE: 12-week technical sprint. */
@@ -55,6 +71,7 @@ export const GCPE = {
   shortName: "GCPE",
   name: "Graduate Certificate in Private Equity",
   fullName: "GCPE · Graduate Certificate in Private Equity",
+  weeks: 12,
   duration: "Twelve weeks",
   formatLabel: "12-Week Sprint",
   seats: 10,
@@ -77,6 +94,7 @@ export const PGP = {
   shortName: "PGP",
   name: "Post-Graduate Programme",
   fullName: "PGP · Post-Graduate Programme",
+  weeks: 48,
   duration: "Forty-eight weeks",
   formatLabel: "48-Week Full-Cycle Track",
   seats: null as number | null,

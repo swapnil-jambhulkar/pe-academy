@@ -7,13 +7,13 @@ const nextConfig = {
     return [
       {
         source: "/cohort",
-        destination: "/gcpe",
-        permanent: true,
+        destination: "/apprenticeship",
+        permanent: false,
       },
       {
         source: "/cohort/:path*",
-        destination: "/gcpe",
-        permanent: true,
+        destination: "/apprenticeship",
+        permanent: false,
       },
       {
         source: "/starter-kit",

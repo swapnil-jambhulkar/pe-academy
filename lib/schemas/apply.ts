@@ -2,7 +2,7 @@ export const APPLY_LOCATIONS = ["London", "Dubai", "Mumbai", "Other"] as const;
 
 export type ApplyLocation = (typeof APPLY_LOCATIONS)[number];
 
-export const APPLY_PROGRAMMES = ["GCPE", "PGP"] as const;
+export const APPLY_PROGRAMMES = ["Apprenticeship", "GCPE", "PGP"] as const;
 
 export type ApplyProgramme = (typeof APPLY_PROGRAMMES)[number];
 
@@ -45,7 +45,7 @@ export function validateApplySubmission(body: Record<string, unknown>): ApplyVal
   const weeklyCommitment = trim(body.weeklyCommitment);
 
   if (!programme || !APPLY_PROGRAMMES.includes(programme as ApplyProgramme)) {
-    return { ok: false, error: "Select GCPE or PGP.", field: "programme" };
+    return { ok: false, error: "Select a programme.", field: "programme" };
   }
   if (!name) return { ok: false, error: "Full name is required.", field: "name" };
   if (!email) return { ok: false, error: "Email is required.", field: "email" };

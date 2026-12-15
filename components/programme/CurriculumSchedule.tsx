@@ -55,8 +55,7 @@ function GuestFacultyStrip() {
         Three guest lectures. Practitioners, not staff.
       </h3>
       <p className="text-base text-gray-700 leading-relaxed max-w-3xl mb-8">
-        Transaction services, lending, and corporate counsel. Names and photos are published as each seat is confirmed.
-        Until then, seats show as to be announced.
+        Transaction services, lending, and corporate law. The seat is described. The name is withheld.
       </p>
       <FacultyCards members={faculty} />
     </div>
@@ -169,6 +168,12 @@ export default function CurriculumSchedule() {
     <div>
       <GuestFacultyStrip />
 
+      <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-2">One file, week by week</p>
+      <p className="text-sm text-gray-600 max-w-2xl leading-relaxed mb-8">
+        PGP runs for forty-eight weeks. The phases below are how one file is built and defended, in twelve weeks of
+        that work. Open a phase to read its sessions and written deliverables.
+      </p>
+
       <Accordion type="multiple" defaultValue={[]} className="space-y-3 border-0">
         {curriculumPhases.map((phase, index) => {
           const weeks = programmeWeeks.filter((row) => row.phase === phase.id);
@@ -217,11 +222,6 @@ export default function CurriculumSchedule() {
         })}
       </Accordion>
 
-      <p className="mt-8 text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-2">Twelve week arc</p>
-      <p className="text-sm text-gray-600 max-w-2xl leading-relaxed">
-        Open a phase to read its weeks, sessions, and written deliverables. Open more than one at a time if you want to
-        compare.
-      </p>
     </div>
   );
 }

@@ -5,6 +5,7 @@ const linkGroups = [
   {
     title: "Programme",
     links: [
+      { label: "PE Apprenticeship", href: "/apprenticeship" },
       { label: "GCPE", href: "/gcpe" },
       { label: "PGP", href: "/pgp" },
       { label: "Apply", href: "/apply" },
@@ -51,7 +52,7 @@ const socialLinks = [
 export default function Footer() {
   return (
     <footer className="bg-black text-white border-t border-white/10">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24 md:py-16">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-10">
           <div className="col-span-2 md:col-span-1 space-y-4">
             <div>

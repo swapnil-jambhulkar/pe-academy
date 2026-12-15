@@ -1,10 +1,20 @@
 type Seat = {
   seat: string;
+  sector?: string;
+  firm?: string | null;
   profile: string;
   name: string | null;
   title?: string | null;
-  firm?: string | null;
 };
+
+function Silhouette({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} fill="currentColor" aria-hidden>
+      <circle cx="24" cy="16" r="8" />
+      <path d="M8 42c0-9.941 7.163-18 16-18s16 8.059 16 18" />
+    </svg>
+  );
+}
 
 function SeatAvatar({ name, dark }: { name: string | null; dark?: boolean }) {
   const initials = name
@@ -28,16 +38,39 @@ function SeatAvatar({ name, dark }: { name: string | null; dark?: boolean }) {
       {initials ? (
         <span className={`font-heading text-lg font-bold ${dark ? "text-white" : "text-black"}`}>{initials}</span>
       ) : (
-        <svg viewBox="0 0 48 48" className={`h-8 w-8 ${dark ? "text-white/55" : "text-gray-400"}`} fill="currentColor">
-          <circle cx="24" cy="16" r="8" />
-          <path d="M8 42c0-9.941 7.163-18 16-18s16 8.059 16 18" />
-        </svg>
+        <Silhouette className={`h-8 w-8 ${dark ? "text-white/55" : "text-gray-400"}`} />
       )}
     </div>
   );
 }
 
+function RedactedSeat({ member, week }: { member: Seat; week?: number }) {
+  const sector = member.sector ?? member.seat;
+
+  return (
+    <article className="border border-black bg-neutral-950 text-white h-full flex flex-col">
+      <div className="relative flex h-44 shrink-0 items-end justify-center pb-2 bg-neutral-800">
+        <p className="absolute top-3 inset-x-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
+          {sector}
+        </p>
+        <Silhouette className="h-32 w-32 text-neutral-950" />
+      </div>
+      <div className="px-5 py-4 border-t border-white/10 flex-1">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/70 mb-2">
+          {week ? `Week ${week} · Redacted` : "Redacted"}
+        </p>
+        {member.firm ? (
+          <p className="font-heading text-lg font-semibold leading-snug text-white">{member.firm}</p>
+        ) : null}
+        <h3 className="mt-2 text-sm leading-snug text-white/85">{member.profile}</h3>
+      </div>
+    </article>
+  );
+}
+
 function SeatCard({ member, week, dark }: { member: Seat; week?: number; dark?: boolean }) {
+  if (!member.name) return <RedactedSeat member={member} week={week} />;
+
   return (
     <article
       className={
@@ -58,21 +91,13 @@ function SeatCard({ member, week, dark }: { member: Seat; week?: number; dark?: 
           >
             {week ? `Week ${week} · ${member.seat}` : member.seat}
           </p>
-          {member.name ? (
-            <>
-              <h3 className={`text-xl font-heading font-bold ${dark ? "text-white" : "text-black"}`}>{member.name}</h3>
-              {member.title ? (
-                <p className={`text-sm ${dark ? "text-white/75" : "text-gray-700"}`}>{member.title}</p>
-              ) : null}
-              {member.firm ? (
-                <p className={`text-sm ${dark ? "text-white/55" : "text-gray-500"}`}>{member.firm}</p>
-              ) : null}
-            </>
-          ) : (
-            <p className={`text-xs uppercase tracking-[0.16em] font-semibold ${dark ? "text-white/70" : "text-gray-500"}`}>
-              To be announced
-            </p>
-          )}
+          <h3 className={`text-xl font-heading font-bold ${dark ? "text-white" : "text-black"}`}>{member.name}</h3>
+          {member.title ? (
+            <p className={`text-sm ${dark ? "text-white/75" : "text-gray-700"}`}>{member.title}</p>
+          ) : null}
+          {member.firm ? (
+            <p className={`text-sm ${dark ? "text-white/55" : "text-gray-500"}`}>{member.firm}</p>
+          ) : null}
         </div>
       </div>
       <p className={`text-sm leading-relaxed ${dark ? "text-white/75" : "text-gray-700"}`}>{member.profile}</p>

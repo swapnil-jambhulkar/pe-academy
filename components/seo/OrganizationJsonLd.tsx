@@ -5,7 +5,7 @@ const organizationSchema = {
   url: "https://norlandacademy.com",
   email: "admissions@norlandacademy.com",
   description:
-    "Graduate Certificate in Private Equity (GCPE), 48-week PGP, and the Day One Analyst Simulator. Live deal execution from the Norland Capital pipeline.",
+    "Six-week PE Apprenticeship for students and early-career candidates. Twelve-week GCPE. Forty-eight week PGP.",
   parentOrganization: {
     "@type": "Organization",
     name: "Stator Capital",

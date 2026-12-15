@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const navItems = [
+  { label: "Apprenticeship", href: "/apprenticeship" },
   { label: "GCPE", href: "/gcpe" },
   { label: "PGP", href: "/pgp" },
   { label: "About", href: "/about" },
@@ -45,6 +46,9 @@ export default function Header() {
     }
     if (href === "/gcpe") {
       return pathname === "/gcpe" || pathname.startsWith("/gcpe/");
+    }
+    if (href === "/apprenticeship") {
+      return pathname === "/apprenticeship" || pathname.startsWith("/apprenticeship/");
     }
     return pathname === href || pathname.startsWith(`${href}/`);
   };

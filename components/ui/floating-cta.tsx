@@ -49,6 +49,9 @@ export default function FloatingCTA() {
             <ArrowRight className="ml-2 h-4 w-4" />
           </Link>
         </Button>
+        <Link href="/apprenticeship" className="mt-3 block text-xs text-black underline underline-offset-4">
+          Still early? The six-week Apprenticeship
+        </Link>
       </div>
     </div>
   );

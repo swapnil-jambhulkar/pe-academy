@@ -18,7 +18,7 @@ export default function CohortTicker() {
           Previous cohorts
         </p>
         <p className="mt-2 text-sm text-gray-600 text-center">
-          People in the last three cohorts came from these firms.
+          People in the first three cohorts came from these firms. Cohort 4 is open.
         </p>
       </div>
 

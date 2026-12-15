@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { committee } from "@/data/committee";
 
 const chairs = [
-  { seat: "Chair A", stance: "Challenge", note: "Commercial diligence and concentration risk" },
-  { seat: "Chair B", stance: "Challenge", note: "Debt capacity and downside cases" },
-  { seat: "Chair C", stance: "Vote", note: "Structure, price, and Monday morning plan" },
+  { stance: "Challenge", ...committee[0] },
+  { stance: "Challenge", ...committee[1] },
+  { stance: "Vote", ...committee[2] },
 ];
 
 export default function IcVoteDiagram() {
@@ -38,70 +39,47 @@ export default function IcVoteDiagram() {
             Room dynamics
           </p>
           <h3 className="text-xl font-heading font-bold text-black mb-3">
-            Three chairs. One vote each.
+            Three chairs. Names withheld.
           </h3>
           <p className="text-sm text-gray-600 leading-relaxed mb-6 max-w-lg">
             External members read memoranda in advance. They question for three hours. They vote.
-            Pass is not assumed.
+            The seat is described. The name is not.
           </p>
 
-          <svg viewBox="0 0 420 220" className="w-full max-w-md h-auto" role="img" aria-label="Investment committee room diagram">
-            <rect x="110" y="150" width="200" height="14" fill="#111" />
-            <text x="210" y="190" textAnchor="middle" style={{ fontSize: 11, fill: "#6B7280" }}>
-              Participant · live defence
-            </text>
-
-            {chairs.map((chair, index) => {
-              const x = 70 + index * 140;
-              const isSelected = selected === index;
-              return (
-                <g
-                  key={chair.seat}
-                  className="cursor-pointer"
-                  onClick={() => setSelected(index)}
-                  onMouseEnter={() => setSelected(index)}
-                >
-                  <rect
-                    x={x - 36}
-                    y={36}
-                    width="72"
-                    height="48"
-                    fill={isSelected ? "#000" : "#fff"}
-                    stroke="#000"
-                    strokeWidth="2"
-                    className="transition-all duration-300"
+          <div role="group" aria-label="Investment committee room">
+            <div className="grid grid-cols-3 gap-2">
+              {chairs.map((chair, index) => {
+                const isSelected = selected === index;
+                return (
+                  <button
+                    key={chair.seat}
+                    type="button"
+                    onClick={() => setSelected(index)}
+                    onMouseEnter={() => setSelected(index)}
+                    className={cn(
+                      "border-2 border-black px-1.5 py-3 text-center transition-colors",
+                      isSelected ? "bg-black text-white" : "bg-white text-black"
+                    )}
                     style={{
                       opacity: active ? 1 : 0,
                       transform: active ? "translateY(0)" : "translateY(-8px)",
                       transitionDelay: `${index * 140}ms`,
                     }}
-                  />
-                  <text
-                    x={x}
-                    y={64}
-                    textAnchor="middle"
-                    style={{
-                      fontSize: 11,
-                      fontWeight: 700,
-                      fill: isSelected ? "#fff" : "#000",
-                      letterSpacing: "0.06em",
-                    }}
                   >
-                    {chair.seat.toUpperCase()}
-                  </text>
-                  <line
-                    x1={x}
-                    y1={84}
-                    x2={210}
-                    y2={150}
-                    stroke={isSelected ? "#000" : "#D1D5DB"}
-                    strokeWidth={isSelected ? 2 : 1}
-                    className="transition-all duration-300"
-                  />
-                </g>
-              );
-            })}
-          </svg>
+                    <span className="block text-[10px] font-bold tracking-[0.08em]">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="mt-1 block text-xs sm:text-sm font-semibold leading-snug">{chair.sector}</span>
+                    <span className={cn("mt-1 block text-[11px] sm:text-xs leading-snug", isSelected ? "text-white" : "text-gray-800")}>
+                      {chair.firm}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="mx-auto mt-5 h-3 w-36 bg-black" aria-hidden />
+            <p className="mt-2 text-center text-[11px] text-gray-500">Participant · live defence</p>
+          </div>
         </div>
 
         <div className="space-y-3">
@@ -117,14 +95,20 @@ export default function IcVoteDiagram() {
                   : "border-gray-200 bg-white hover:border-black"
               )}
             >
-              <div className="flex items-center justify-between mb-1">
-                <p className="text-sm font-heading font-semibold">{chair.seat}</p>
+              <div className="flex items-center justify-between mb-2">
+                <p className="text-[10px] uppercase tracking-[0.16em] font-bold opacity-70">Redacted</p>
                 <span className="text-[10px] uppercase tracking-[0.16em] font-bold opacity-70">
                   {chair.stance}
                 </span>
               </div>
-              <p className={cn("text-sm leading-relaxed", selected === index ? "text-white/80" : "text-gray-600")}>
-                {chair.note}
+              <p className={cn("text-sm font-semibold", selected === index ? "text-white" : "text-black")}>
+                {chair.sector}
+              </p>
+              <p className={cn("text-sm mt-0.5", selected === index ? "text-white" : "text-black")}>
+                {chair.firm}
+              </p>
+              <p className={cn("text-sm leading-relaxed mt-2", selected === index ? "text-white/80" : "text-gray-700")}>
+                {chair.profile}
               </p>
             </button>
           ))}
