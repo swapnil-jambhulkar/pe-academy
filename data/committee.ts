@@ -9,17 +9,20 @@ export type CommitteeMember = {
 export const committee: CommitteeMember[] = [
   {
     seat: "Investment",
-    profile: "Investment Director or Principal, UK lower mid market buyout",
+    profile:
+      "Partner at a leading European buyout firm. Sits the investment committee on lower mid-market deals.",
     name: null,
   },
   {
     seat: "Credit",
-    profile: "Investment Director, private credit or leveraged finance",
+    profile:
+      "Managing director, leveraged finance at a bulge-bracket bank. Underwrites sponsor debt in the UK mid-market.",
     name: null,
   },
   {
     seat: "Capital",
-    profile: "Direct investment lead, family office or former PE principal",
+    profile:
+      "Former principal at a global private equity house. Now leads direct investment for a family office.",
     name: null,
   },
 ];

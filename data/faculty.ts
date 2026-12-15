@@ -10,20 +10,23 @@ export type FacultyMember = {
 export const faculty: FacultyMember[] = [
   {
     week: 6,
-    seat: "TS",
-    profile: "Guest practitioner from transaction services on scoping financial diligence as a principal",
+    seat: "Transaction services",
+    profile:
+      "Partner, transaction services at a Big Four firm. Scopes financial diligence the way a principal uses it.",
     name: null,
   },
   {
     week: 7,
-    seat: "Debt",
-    profile: "Guest practitioner from lending on debt capacity and mid-market underwriting",
+    seat: "Credit",
+    profile:
+      "Director, leveraged finance at a bank that underwrites UK mid-market sponsor deals.",
     name: null,
   },
   {
     week: 12,
     seat: "Counsel",
-    profile: "Guest practitioner from corporate law on locked box, completion accounts, and SPA mechanics",
+    profile:
+      "Partner, corporate law at a leading City firm. Locked box, completion accounts, and the sale and purchase agreement.",
     name: null,
   },
 ];

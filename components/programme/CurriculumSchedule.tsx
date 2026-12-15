@@ -55,8 +55,7 @@ function GuestFacultyStrip() {
         Three guest lectures. Practitioners, not staff.
       </h3>
       <p className="text-base text-gray-700 leading-relaxed max-w-3xl mb-8">
-        Transaction services, lending, and corporate counsel. Names and photos are published as each seat is confirmed.
-        Until then, seats show as to be announced.
+        Transaction services, lending, and corporate law. The seat is described. The name is withheld.
       </p>
       <FacultyCards members={faculty} />
     </div>

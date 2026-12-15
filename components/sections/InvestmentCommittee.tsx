@@ -12,8 +12,8 @@ export default function InvestmentCommittee() {
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-3">Judgement</p>
           <h2 className="text-3xl sm:text-4xl font-heading font-bold text-black mb-4">The investment committee</h2>
           <p className="text-base text-gray-700 leading-relaxed max-w-3xl mb-10">
-            Three external members, currently investing, not employees of the programme. They read the memoranda in
-            advance, question the participants for three hours, and vote. Recommendations can be and are rejected.
+            Three external members. They invest for a living, and they are not employees of the programme. They read
+            the memoranda in advance, question for three hours, and vote. Names are withheld.
           </p>
         </Reveal>
 
@@ -24,10 +24,10 @@ export default function InvestmentCommittee() {
         <Reveal delayMs={80}>
           <CommitteeCards members={committee} />
           <div className="mt-16">
-            <h3 className="text-2xl font-heading font-bold text-black mb-4">Guest faculty</h3>
+            <h3 className="text-2xl font-heading font-bold text-black mb-4">Guest faculty, redacted</h3>
             <p className="text-base text-gray-700 leading-relaxed max-w-3xl mb-8">
-              Practitioners join for transaction services, lending, and corporate counsel. Names are published as they
-              are confirmed.
+              Practitioners from transaction services, lending, and corporate law. The seat is described. The name is
+              withheld.
             </p>
             <FacultyCards members={faculty} />
           </div>

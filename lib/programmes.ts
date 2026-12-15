@@ -58,7 +58,7 @@ export const APPRENTICESHIP = {
   tagline: "For students and early-career candidates. The work starts here.",
   admissionsNote: "Twenty seats. By application.",
   focus:
-    "What private equity is, a first LBO, a short sector note, and one file you screen and present.",
+    "The opening six weeks of GCPE: buyout architecture, a first LBO, commercial diligence, and one file.",
   outcome:
     "A first model, a written thesis, and a recommendation you have defended. Not a placement.",
 } as const;

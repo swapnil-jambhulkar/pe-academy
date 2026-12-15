@@ -10,33 +10,33 @@ export const dynamic = "force-dynamic";
 const weeks = [
   {
     week: "01",
-    title: "What private equity is",
-    body: "The three movements: raise, buy, exit. Then the first pass at an LBO, with the model still open.",
+    title: "Lower-middle market buyout architecture",
+    body: "The same opening as GCPE. What a buyout is, one public company read as a principal would, then the first LBO workshop.",
   },
   {
     week: "02",
-    title: "The first model",
-    body: "You build a simple LBO from a template, then sit in a review. The point is a model that closes, not a decoration.",
+    title: "Forensic three-statement LBO",
+    body: "Build the model from the template. Finish it on a case. Then a review of whether it closes.",
   },
   {
     week: "03",
-    title: "A sector, and a thesis",
-    body: "One industry. Who buys, who competes, and whether a fund should care. Three pages, then a discussion.",
+    title: "Commercial diligence",
+    body: "One industry. Who buys, who competes, and whether a fund should care. A short thesis, then a sourcing discussion.",
   },
   {
     week: "04",
-    title: "A file to screen",
-    body: "A live-style opportunity. You write a short screening memo: proceed, or pass, and why.",
+    title: "The file",
+    body: "A live-style opportunity, the same kind of sprint GCPE uses in week four. A short screening memo: proceed, or pass.",
   },
   {
     week: "05",
-    title: "The work on that file",
-    body: "The numbers, the market, and the people. A weekly review. You see how the same file is read by someone who has done it before.",
+    title: "Active diligence",
+    body: "The numbers and the market on that file. A weekly review. You see how the same file is read by someone who has done it before.",
   },
   {
     week: "06",
-    title: "The recommendation",
-    body: "You present. Questions follow. You leave with the decision you argued, and what you would change.",
+    title: "Where the file stands",
+    body: "Competition, the people, and a note on what you would do next. GCPE carries this file on to the investment committee in week eight.",
   },
 ] as const;
 
@@ -153,10 +153,12 @@ export default function ApprenticeshipPage() {
       <section id="weeks" className="py-16 md:py-20 bg-white border-b border-gray-200 scroll-mt-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-3">The six weeks</p>
-          <h2 className="text-2xl sm:text-3xl font-heading font-bold text-black mb-4">Foundations, then one file.</h2>
+          <h2 className="text-2xl sm:text-3xl font-heading font-bold text-black mb-4">
+            The opening six weeks of GCPE.
+          </h2>
           <p className="text-gray-700 leading-relaxed max-w-2xl mb-10">
-            Weeks one to three are the foundation. Weeks four to six are one opportunity: screen it, work it, and
-            present it.
+            Weeks one to six follow the Graduate Certificate. The twelve-week programme continues the same file through
+            structuring and the examination. This cohort stops at week six.
           </p>
           <ol className="divide-y divide-gray-200 border-y border-gray-200">
             {weeks.map((item) => (

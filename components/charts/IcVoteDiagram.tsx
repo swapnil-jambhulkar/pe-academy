@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { committee } from "@/data/committee";
 
 const chairs = [
-  { seat: "Chair A", stance: "Challenge", note: "Commercial diligence and concentration risk" },
-  { seat: "Chair B", stance: "Challenge", note: "Debt capacity and downside cases" },
-  { seat: "Chair C", stance: "Vote", note: "Structure, price, and Monday morning plan" },
+  { stance: "Challenge", ...committee[0] },
+  { stance: "Challenge", ...committee[1] },
+  { stance: "Vote", ...committee[2] },
 ];
 
 export default function IcVoteDiagram() {
@@ -38,11 +39,11 @@ export default function IcVoteDiagram() {
             Room dynamics
           </p>
           <h3 className="text-xl font-heading font-bold text-black mb-3">
-            Three chairs. One vote each.
+            Three chairs. Names withheld.
           </h3>
           <p className="text-sm text-gray-600 leading-relaxed mb-6 max-w-lg">
             External members read memoranda in advance. They question for three hours. They vote.
-            Pass is not assumed.
+            The seat is described. The name is not.
           </p>
 
           <svg viewBox="0 0 420 220" className="w-full max-w-md h-auto" role="img" aria-label="Investment committee room diagram">
@@ -87,7 +88,7 @@ export default function IcVoteDiagram() {
                       letterSpacing: "0.06em",
                     }}
                   >
-                    {chair.seat.toUpperCase()}
+                    {String(index + 1).padStart(2, "0")}
                   </text>
                   <line
                     x1={x}
@@ -117,14 +118,14 @@ export default function IcVoteDiagram() {
                   : "border-gray-200 bg-white hover:border-black"
               )}
             >
-              <div className="flex items-center justify-between mb-1">
-                <p className="text-sm font-heading font-semibold">{chair.seat}</p>
+              <div className="flex items-center justify-between mb-2">
+                <p className="text-[10px] uppercase tracking-[0.16em] font-bold opacity-70">Redacted</p>
                 <span className="text-[10px] uppercase tracking-[0.16em] font-bold opacity-70">
                   {chair.stance}
                 </span>
               </div>
-              <p className={cn("text-sm leading-relaxed", selected === index ? "text-white/80" : "text-gray-600")}>
-                {chair.note}
+              <p className={cn("text-sm leading-relaxed font-heading", selected === index ? "text-white" : "text-black")}>
+                {chair.profile}
               </p>
             </button>
           ))}

@@ -303,9 +303,8 @@ export default function ProgrammeContent() {
             <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-3">Judgement</p>
             <h2 className="text-3xl sm:text-4xl font-heading font-bold text-black mb-3">Committee seats</h2>
             <p className="text-base text-gray-700 leading-relaxed max-w-3xl mb-8">
-              Three external members, currently investing, not employees of the programme. They read the memoranda in
-              advance, question the participants for three hours, and vote. Faces and names are published as each seat
-              is confirmed.
+              Three external members. They invest for a living, and they are not employees of the programme. They read
+              the memoranda in advance, question for three hours, and vote. Names are withheld.
             </p>
             <CommitteeCards members={committee} />
           </Reveal>
