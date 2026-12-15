@@ -55,6 +55,7 @@ const SUBMISSION_SHEETS = {
     "sectorWhy",
     "transactionReflection",
     "weeklyCommitment",
+    "programme",
   ],
 };
 

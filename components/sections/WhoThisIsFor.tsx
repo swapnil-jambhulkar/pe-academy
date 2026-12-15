@@ -60,16 +60,20 @@ const personas: Persona[] = [
   },
 ];
 
-const notForYou = [
+const otherPaths = [
   {
     seat: "A",
-    role: "Student or recent graduate",
-    line: "This is not an entry programme. Come back when you have executed live work.",
+    role: "Breaking in",
+    line: "PGP is not an entry programme. GCPE is the twelve-week certificate. Apply there.",
+    href: "/apply?track=gcpe",
+    cta: "Apply for GCPE",
   },
   {
     seat: "B",
-    role: "Need modelling taught from scratch",
-    line: "You must be able to build a leveraged buyout model unaided before you apply.",
+    role: "Need the model taught",
+    line: "PGP assumes you can build an LBO unaided. GCPE is the technical sprint.",
+    href: "/apply?track=gcpe",
+    cta: "Apply for GCPE",
   },
   {
     seat: "C",
@@ -147,7 +151,7 @@ export default function WhoThisIsFor() {
               </p>
               <p className="text-sm text-gray-800 leading-relaxed mb-4">{active.fit}</p>
               <Button size="sm" className="bg-black text-white hover:bg-gray-900" asChild>
-                <Link href="/apply">Apply</Link>
+                <Link href="/apply?track=pgp">Apply for PGP</Link>
               </Button>
             </div>
           </div>
@@ -155,16 +159,21 @@ export default function WhoThisIsFor() {
 
         <div>
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-4">
-            This is not for you if
+            A different seat
           </p>
           <div className="grid md:grid-cols-3 gap-3">
-            {notForYou.map((item) => (
-              <article key={item.seat} className="border border-gray-200 bg-white p-5">
+            {otherPaths.map((item) => (
+              <article key={item.seat} className="border border-gray-200 bg-white p-5 flex flex-col">
                 <p className="font-mono text-[10px] tracking-[0.16em] uppercase text-gray-400 mb-2">
                   {item.seat}
                 </p>
                 <h3 className="text-base font-heading font-semibold text-black mb-2">{item.role}</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">{item.line}</p>
+                <p className="text-sm text-gray-600 leading-relaxed flex-1">{item.line}</p>
+                {"href" in item && item.href ? (
+                  <Link href={item.href} className="mt-4 text-sm font-medium text-black underline underline-offset-4">
+                    {item.cta}
+                  </Link>
+                ) : null}
               </article>
             ))}
           </div>

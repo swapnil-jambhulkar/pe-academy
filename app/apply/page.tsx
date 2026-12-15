@@ -2,28 +2,37 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import ApplyForm from "@/components/forms/ApplyForm";
 import {
   ACADEMY_SHARED,
-  APPLY_FORM_URL,
+  formatNextCohortStart,
   GCPE,
-  NEXT_COHORT_START,
   PAID_PROGRAMME_NOTE,
   PGP,
 } from "@/lib/programmes";
+import type { ApplyProgramme } from "@/lib/schemas/apply";
 
-export const metadata: Metadata = {
-  title: "Apply",
-  description:
-    `Apply to Norland Academy. Choose GCPE (12-week sprint) or PGP (48-week full-cycle track). Live deal desks, not academic courses. Next cohort ${NEXT_COHORT_START}.`,
-  alternates: { canonical: "/apply" },
-  openGraph: {
-    title: "Apply | Norland Academy",
-    description:
-      `Two pathways: GCPE twelve-week sprint and PGP forty-eight-week full-cycle track. Live pipeline deals. Next cohort ${NEXT_COHORT_START}.`,
-    url: "/apply",
-    type: "website",
-  },
-};
+export const dynamic = "force-dynamic";
+
+function selectedTrack(value: string | undefined): ApplyProgramme {
+  return value === "pgp" ? "PGP" : "GCPE";
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const nextCohort = formatNextCohortStart("long");
+  const description = `Apply to Norland Academy. GCPE is the twelve-week certificate if you are breaking in. PGP is the full-cycle track if you already execute deals. Next cohort ${nextCohort}.`;
+  return {
+    title: "Apply",
+    description,
+    alternates: { canonical: "/apply" },
+    openGraph: {
+      title: "Apply | Norland Academy",
+      description,
+      url: "/apply",
+      type: "website",
+    },
+  };
+}
 
 const tracks = [
   {
@@ -36,7 +45,15 @@ const tracks = [
   },
 ] as const;
 
-export default function ApplyPage() {
+export default async function ApplyPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ track?: string }>;
+}) {
+  const params = await searchParams;
+  const track = selectedTrack(params.track);
+  const nextCohort = formatNextCohortStart("long");
+
   return (
     <div>
       <section className="pt-28 pb-12 bg-white border-b border-gray-200">
@@ -47,7 +64,7 @@ export default function ApplyPage() {
           </h1>
           <p className="text-base sm:text-lg text-gray-700 leading-relaxed mb-4">{ACADEMY_SHARED.intro}</p>
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-gray-600">
-            <span>Next cohort: {NEXT_COHORT_START}</span>
+            <span>Next cohort: {nextCohort}</span>
             <span className="hidden sm:inline text-gray-300">|</span>
             <span>{PAID_PROGRAMME_NOTE}</span>
           </div>
@@ -88,13 +105,20 @@ export default function ApplyPage() {
                     <dd className="text-gray-700">{capacity}</dd>
                   </div>
                 </dl>
-                <Link
-                  href={programme.slug}
-                  className="mt-6 inline-flex items-center text-sm font-medium text-black underline-offset-4 hover:underline"
-                >
-                  Read {programme.shortName}
-                  <ArrowRight className="ml-1.5 h-3.5 w-3.5" aria-hidden />
-                </Link>
+                <div className="mt-6 flex flex-wrap items-center gap-4">
+                  <Button className="bg-black text-white hover:bg-gray-900" asChild>
+                    <Link href={`${programme.applySlug}#application`}>
+                      Apply for {programme.shortName}
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                  </Button>
+                  <Link
+                    href={programme.slug}
+                    className="inline-flex items-center text-sm font-medium text-black underline-offset-4 hover:underline"
+                  >
+                    Read {programme.shortName}
+                  </Link>
+                </div>
               </article>
             ))}
           </div>
@@ -121,23 +145,18 @@ export default function ApplyPage() {
         </div>
       </section>
 
-      <section className="py-12 md:py-16 bg-black text-white">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-2xl text-center">
-          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-white/50 mb-3">Next step</p>
-          <h2 className="font-heading text-2xl sm:text-4xl font-bold text-white mb-4">
-            Open the application form
+      <section id="application" className="py-12 md:py-16 bg-white scroll-mt-24">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-2xl">
+          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-3">Next step</p>
+          <h2 className="font-heading text-2xl sm:text-4xl font-bold text-black mb-4">
+            Apply for {track}
           </h2>
-          <p className="text-white/75 leading-relaxed mb-3 max-w-xl mx-auto">
-            Select GCPE or PGP on the form. Applications are reviewed individually. Most are declined. Next cohort
-            starts {NEXT_COHORT_START}.
+          <p className="text-gray-700 leading-relaxed mb-3">
+            One form. The programme you select is what we review. Next cohort starts {nextCohort}. Most applications
+            are declined.
           </p>
-          <p className="text-sm text-white/55 mb-8">{PAID_PROGRAMME_NOTE}</p>
-          <Button className="bg-white text-black hover:bg-gray-100" asChild>
-            <a href={APPLY_FORM_URL} target="_blank" rel="noopener noreferrer">
-              Apply now
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </a>
-          </Button>
+          <p className="text-sm text-gray-500 mb-8">{PAID_PROGRAMME_NOTE}</p>
+          <ApplyForm key={track} initialProgramme={track} />
         </div>
       </section>
     </div>

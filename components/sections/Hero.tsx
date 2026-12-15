@@ -63,7 +63,7 @@ export default function Hero() {
                 </Link>
               </Button>
               <Button variant="outline" className="border-black text-black hover:bg-gray-100" asChild>
-                <Link href="/simulator">Try the Day One Simulator</Link>
+                <Link href="/gcpe">Breaking in? Start with GCPE</Link>
               </Button>
             </div>
           </div>

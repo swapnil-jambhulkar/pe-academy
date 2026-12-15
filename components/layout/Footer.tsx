@@ -8,13 +8,13 @@ const linkGroups = [
       { label: "GCPE", href: "/gcpe" },
       { label: "PGP", href: "/pgp" },
       { label: "Apply", href: "/apply" },
-      { label: "Day One Simulator", href: "/simulator" },
-      { label: "PE Forum", href: "/guild" },
     ],
   },
   {
     title: "Resources",
     links: [
+      { label: "Day One Simulator", href: "/simulator" },
+      { label: "PE Forum", href: "/guild" },
       { label: "LBO Library", href: "/insights/lbo" },
       { label: "Deal Glossary", href: "/glossary/private-equity-deal-mechanics" },
       { label: "FAQ", href: "/faq" },

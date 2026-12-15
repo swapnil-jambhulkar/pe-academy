@@ -28,7 +28,7 @@ export default function FinalCTA() {
             asChild
             className="bg-white text-black hover:bg-gray-100 font-semibold transition-transform hover:-translate-y-0.5"
           >
-            <Link href="/apply">Apply for PGP</Link>
+            <Link href="/apply?track=pgp">Apply for PGP</Link>
           </Button>
         </Reveal>
       </div>

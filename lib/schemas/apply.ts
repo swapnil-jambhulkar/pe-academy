@@ -2,7 +2,12 @@ export const APPLY_LOCATIONS = ["London", "Dubai", "Mumbai", "Other"] as const;
 
 export type ApplyLocation = (typeof APPLY_LOCATIONS)[number];
 
+export const APPLY_PROGRAMMES = ["GCPE", "PGP"] as const;
+
+export type ApplyProgramme = (typeof APPLY_PROGRAMMES)[number];
+
 export type ApplySubmission = {
+  programme: ApplyProgramme;
   name: string;
   email: string;
   linkedIn: string;
@@ -27,6 +32,7 @@ export type ApplyValidationResult =
   | { ok: false; error: string; field?: string };
 
 export function validateApplySubmission(body: Record<string, unknown>): ApplyValidationResult {
+  const programme = trim(body.programme);
   const name = trim(body.name);
   const email = trim(body.email).toLowerCase();
   const linkedIn = trim(body.linkedIn);
@@ -38,6 +44,9 @@ export function validateApplySubmission(body: Record<string, unknown>): ApplyVal
   const transactionReflection = trim(body.transactionReflection);
   const weeklyCommitment = trim(body.weeklyCommitment);
 
+  if (!programme || !APPLY_PROGRAMMES.includes(programme as ApplyProgramme)) {
+    return { ok: false, error: "Select GCPE or PGP.", field: "programme" };
+  }
   if (!name) return { ok: false, error: "Full name is required.", field: "name" };
   if (!email) return { ok: false, error: "Email is required.", field: "email" };
   if (!EMAIL_REGEX.test(email)) return { ok: false, error: "Enter a valid email address.", field: "email" };
@@ -77,7 +86,7 @@ export function validateApplySubmission(body: Record<string, unknown>): ApplyVal
   if (weeklyCommitment !== "yes") {
     return {
       ok: false,
-      error: "You must be able to commit ten to twelve hours per week to apply.",
+      error: "Confirm you can commit the weekly hours for the programme you selected.",
       field: "weeklyCommitment",
     };
   }
@@ -85,6 +94,7 @@ export function validateApplySubmission(body: Record<string, unknown>): ApplyVal
   return {
     ok: true,
     data: {
+      programme: programme as ApplyProgramme,
       name,
       email,
       linkedIn,

@@ -51,7 +51,7 @@ export const ACADEMY_SHARED = {
 export const GCPE = {
   id: "gcpe",
   slug: "/gcpe",
-  applySlug: "/apply",
+  applySlug: "/apply?track=gcpe",
   shortName: "GCPE",
   name: "Graduate Certificate in Private Equity",
   fullName: "GCPE · Graduate Certificate in Private Equity",
@@ -73,7 +73,7 @@ export const GCPE = {
 export const PGP = {
   id: "pgp",
   slug: "/pgp",
-  applySlug: "/apply",
+  applySlug: "/apply?track=pgp",
   shortName: "PGP",
   name: "Post-Graduate Programme",
   fullName: "PGP · Post-Graduate Programme",
@@ -94,7 +94,7 @@ export const PGP = {
 export const PROGRAMME = {
   id: "pgp",
   slug: "/pgp",
-  applySlug: "/apply",
+  applySlug: "/apply?track=pgp",
   shortName: "PGP",
   name: "The Principal Programme",
   fullName: "PGP · The Principal Programme",

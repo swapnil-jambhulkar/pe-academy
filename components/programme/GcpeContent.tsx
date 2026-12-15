@@ -33,7 +33,6 @@ import {
 import Link from "next/link";
 import Image from "next/image";
 import {
-  APPLY_FORM_URL,
   formatNextCohortStart,
   GCPE,
   PAID_PROGRAMME_NOTE,
@@ -740,42 +739,25 @@ export function GcpeContent() {
           <DialogHeader>
             <DialogTitle>Apply for GCPE</DialogTitle>
             <DialogDescription>
-              Fill out the application form to apply. We will review your application and get back to you within 48
-              hours. Select GCPE on the form.
+              The application is on this site. GCPE is already selected. We review every file. Most are declined.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-6 py-4">
             <div className="text-center space-y-4">
               <p className="text-gray-700 text-base">
-                Click the button below to open the application form. It will open in a new tab.
+                Continue to the form. You do not need a completed LBO to apply for GCPE.
               </p>
               <Button
                 variant="default"
                 size="lg"
                 className="w-full bg-black text-white hover:bg-gray-800 text-lg font-bold px-8 py-6"
-                onClick={() => {
-                  window.open(APPLY_FORM_URL, "_blank", "noopener,noreferrer");
-                }}
+                asChild
               >
-                Open Application Form
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <Link href={`${GCPE.applySlug}#application`}>
+                  Continue to the GCPE application
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Link>
               </Button>
-              <div className="pt-2">
-                <p className="text-xs text-gray-500 mb-2">Or copy this link:</p>
-                <div className="flex items-center gap-2 bg-gray-50 p-3 rounded border">
-                  <code className="text-xs text-gray-700 flex-1 break-all">{APPLY_FORM_URL}</code>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="text-xs"
-                    onClick={() => {
-                      void navigator.clipboard.writeText(APPLY_FORM_URL);
-                    }}
-                  >
-                    Copy
-                  </Button>
-                </div>
-              </div>
             </div>
             <div className="border-t pt-4">
               <p className="text-sm text-gray-500 text-center">

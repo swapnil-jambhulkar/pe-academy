@@ -44,7 +44,7 @@ export default function FloatingCTA() {
           asChild
           className="w-full bg-black text-white hover:bg-gray-800 font-semibold"
         >
-          <Link href="/apply">
+          <Link href="/apply?track=pgp">
             Apply
             <ArrowRight className="ml-2 h-4 w-4" />
           </Link>

@@ -10,8 +10,6 @@ import { cn } from "@/lib/utils";
 const navItems = [
   { label: "GCPE", href: "/gcpe" },
   { label: "PGP", href: "/pgp" },
-  { label: "Forum", href: "/guild" },
-  { label: "Simulator", href: "/simulator" },
   { label: "About", href: "/about" },
 ];
 

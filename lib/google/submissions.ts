@@ -69,6 +69,7 @@ async function postToAppsScriptWebhook(
 export async function saveApplySubmission(payload: {
   submittedAt: string;
   submissionId: string;
+  programme: string;
   name: string;
   email: string;
   linkedIn: string;
@@ -100,6 +101,7 @@ export async function saveApplySubmission(payload: {
         payload.sectorWhy,
         payload.transactionReflection,
         payload.weeklyCommitment,
+        payload.programme,
       ]);
 
       return { ok: true, method: "google-api", error: "", duplicate: false };

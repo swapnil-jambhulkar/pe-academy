@@ -4,9 +4,10 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Loader2, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { APPLY_LOCATIONS, type ApplyLocation } from "@/lib/schemas/apply";
+import { APPLY_LOCATIONS, APPLY_PROGRAMMES, type ApplyLocation, type ApplyProgramme } from "@/lib/schemas/apply";
 
 export type ApplyFormData = {
+  programme: ApplyProgramme;
   name: string;
   email: string;
   linkedIn: string;
@@ -27,17 +28,21 @@ const labelClassName = "block text-xs font-semibold uppercase tracking-wider tex
 const LINKEDIN_PATTERN = /^https?:\/\/(www\.)?linkedin\.com\/in\/[\w%-]+\/?$/i;
 const YEARS_PATTERN = /^\d{1,2}(\.\d)?$/;
 
-export default function ApplyForm() {
+export default function ApplyForm({ initialProgramme = "GCPE" }: { initialProgramme?: ApplyProgramme }) {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const {
     register,
     handleSubmit,
     reset,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<ApplyFormData>({
     mode: "onTouched",
+    defaultValues: { programme: initialProgramme },
   });
+  const programme = watch("programme");
+  const isGcpe = programme !== "PGP";
 
   const onSubmit = async (data: ApplyFormData) => {
     setSubmitError(null);
@@ -88,9 +93,28 @@ export default function ApplyForm() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
       <p className="text-sm text-gray-600">
-        Every field is required. Your application is saved to our admissions spreadsheet only when all answers are
-        complete.
+        Choose the programme first. GCPE is the twelve-week certificate if you are breaking in. PGP is for people who
+        already execute deals. Every field is required.
       </p>
+
+      <fieldset>
+        <legend className={labelClassName}>
+          Programme <span className="text-red-600">*</span>
+        </legend>
+        <div className="flex flex-wrap gap-6 mt-2">
+          {APPLY_PROGRAMMES.map((option) => (
+            <label key={option} className="flex items-center gap-2 text-sm text-gray-800 cursor-pointer">
+              <input
+                type="radio"
+                value={option}
+                {...register("programme", { required: "Select GCPE or PGP" })}
+              />
+              {option === "GCPE" ? "GCPE, twelve weeks" : "PGP, full cycle"}
+            </label>
+          ))}
+        </div>
+        {errors.programme ? <p className="text-red-600 text-xs mt-1">{errors.programme.message}</p> : null}
+      </fieldset>
 
       <div className="grid sm:grid-cols-2 gap-5">
         <div>
@@ -204,7 +228,7 @@ export default function ApplyForm() {
             inputMode="decimal"
             required
             className={inputClassName}
-            placeholder="e.g. 5"
+            placeholder="0 if you have not worked on a deal yet"
             {...register("yearsInDealRole", {
               required: "This field is required",
               validate: (value) => {
@@ -270,7 +294,9 @@ export default function ApplyForm() {
 
       <div>
         <label htmlFor="transactionReflection" className={labelClassName}>
-          Describe one transaction you worked on and what you would do differently as the principal{" "}
+          {isGcpe
+            ? "Describe one piece of work, or one company you have studied, and what you would do if the decision were yours"
+            : "Describe one transaction you worked on and what you would do differently as the principal"}{" "}
           <span className="text-red-600">*</span>
         </label>
         <textarea
@@ -295,7 +321,10 @@ export default function ApplyForm() {
 
       <fieldset>
         <legend className={labelClassName}>
-          Can you commit ten to twelve hours per week for twelve weeks? <span className="text-red-600">*</span>
+          {isGcpe
+            ? "Can you commit eight to ten hours a week for twelve weeks?"
+            : "Can you commit ten to twelve hours a week?"}{" "}
+          <span className="text-red-600">*</span>
         </legend>
         <div className="flex flex-wrap gap-6 mt-2">
           <label className="flex items-center gap-2 text-sm text-gray-800 cursor-pointer">
@@ -306,7 +335,7 @@ export default function ApplyForm() {
               {...register("weeklyCommitment", {
                 required: "Please confirm your weekly commitment",
                 validate: (value) =>
-                  value === "yes" || "You must be able to commit ten to twelve hours per week to apply.",
+                  value === "yes" || "Confirm the weekly hours before you apply.",
               })}
             />
             Yes

@@ -8,6 +8,7 @@ type ApplyBody = {
 } & Record<string, unknown>;
 
 function buildApplicationEmailHtml(data: {
+  programme: string;
   name: string;
   email: string;
   linkedIn: string;
@@ -22,9 +23,10 @@ function buildApplicationEmailHtml(data: {
   return `
     <div style="font-family: Arial, sans-serif; max-width: 640px; margin: 0 auto;">
       <h2 style="color: #000; border-bottom: 2px solid #000; padding-bottom: 10px;">
-        New Principal Programme Application
+        New ${data.programme} application
       </h2>
       <table style="width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px;">
+        <tr><td style="padding: 6px 0; font-weight: bold; vertical-align: top;">Programme</td><td>${data.programme}</td></tr>
         <tr><td style="padding: 6px 0; font-weight: bold; vertical-align: top;">Name</td><td>${data.name}</td></tr>
         <tr><td style="padding: 6px 0; font-weight: bold; vertical-align: top;">Email</td><td><a href="mailto:${data.email}">${data.email}</a></td></tr>
         <tr><td style="padding: 6px 0; font-weight: bold; vertical-align: top;">LinkedIn</td><td><a href="${data.linkedIn}">${data.linkedIn}</a></td></tr>
@@ -107,7 +109,7 @@ export async function POST(request: NextRequest) {
         from: "Norland Academy <onboarding@resend.dev>",
         to: ["admissions@norlandacademy.com"],
         replyTo: data.email,
-        subject: `Principal Programme Application: ${data.name}`,
+        subject: `${data.programme} application: ${data.name}`,
         html: buildApplicationEmailHtml(data),
       });
     } catch (emailError) {
