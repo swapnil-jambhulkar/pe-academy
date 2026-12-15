@@ -56,7 +56,7 @@ export default function ApprenticeshipPage() {
   const after = followingStartLabel();
 
   return (
-    <div className="pb-20">
+    <div>
       <ProgrammeHero
         current="apprenticeship"
         kicker="PE Apprenticeship"
