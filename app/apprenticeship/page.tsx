@@ -9,6 +9,7 @@ import ApprenticeshipWork from "@/components/programme/ApprenticeshipWork";
 import ApprenticeshipApplyBar from "@/components/programme/ApprenticeshipApplyBar";
 import ApprenticeshipCampuses from "@/components/programme/ApprenticeshipCampuses";
 import ApprenticeshipReviews from "@/components/programme/ApprenticeshipReviews";
+import ApprenticeshipWorth from "@/components/programme/ApprenticeshipWorth";
 import {
   APPRENTICESHIP,
   formatNextCohortStart,
@@ -24,6 +25,7 @@ const pageLinks = [
   { href: "#weeks", label: "The six weeks" },
   { href: "#work", label: "What you finish" },
   { href: "#cohorts", label: "Cohort 4" },
+  { href: "#worth", label: "The fee" },
   { href: "#apply", label: "Apply" },
 ];
 
@@ -133,10 +135,21 @@ export default function ApprenticeshipPage() {
         </div>
       </section>
 
-      <section className="py-16 md:py-20 bg-gray-50 border-b border-gray-200">
+      <section id="worth" className="py-16 md:py-20 bg-gray-50 border-b border-gray-200 scroll-mt-24">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-3">Before you pay</p>
+          <h2 className="text-3xl sm:text-4xl font-heading font-bold text-black mb-4">See the work, then the fee.</h2>
+          <p className="text-base text-gray-700 leading-relaxed max-w-3xl mb-10">
+            You should know who reads the file, and what the money is for, before an offer arrives.
+          </p>
+          <ApprenticeshipWorth />
+        </div>
+      </section>
+
+      <section className="py-16 md:py-20 bg-white border-b border-gray-200">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-3">If you want longer</p>
-          <h2 className="text-2xl sm:text-3xl font-heading font-bold text-black mb-4">
+          <h2 className="text-3xl sm:text-4xl font-heading font-bold text-black mb-4">
             Twelve weeks is a separate application.
           </h2>
           <p className="text-gray-700 leading-relaxed mb-6">

@@ -80,7 +80,7 @@ export default function ProgrammeHero({
 
   return (
     <section className="flex items-start pt-28 pb-20 bg-white text-black border-b border-gray-200">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
         <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-12 items-start">
           <div>
             <p className="text-xs tracking-[0.2em] uppercase text-black font-semibold mb-4">{kicker}</p>
