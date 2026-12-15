@@ -6,7 +6,7 @@ import { committee } from "@/data/committee";
 import { CommitteeCards } from "@/components/programme/SeatCards";
 import CurriculumSchedule from "@/components/programme/CurriculumSchedule";
 import Reveal from "@/components/ui/reveal";
-import { ProgrammeSteps } from "@/components/sections/ProgrammeChooser";
+import ProgrammeHero from "@/components/programme/ProgrammeHero";
 
 const pageLinks = [
   { href: "#pillars", label: "Signature" },
@@ -84,56 +84,34 @@ const admissionsSteps = [
 export default function ProgrammeContent() {
   return (
     <div>
-      <section className="pt-28 pb-14 bg-white text-black border-b border-gray-200">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
-          <Reveal>
-            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-3">
-              {PROGRAMME.fullName}
-            </p>
-            <div className="mb-5 flex flex-wrap items-center gap-3">
-              <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl leading-[1.05] max-w-4xl">
-                Forty-eight weeks. Five seats. One live defence.
-              </h1>
-            </div>
-            <div className="mb-5 inline-flex items-center gap-2 border border-gray-300 bg-gray-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-black">
-              <span className="pgp-live-dot h-1.5 w-1.5 shrink-0 rounded-full bg-black" aria-hidden />
-              Live cohort
-            </div>
-            <div className="mb-6 max-w-3xl">
-              <ProgrammeSteps current="pgp" />
-            </div>
-            <p className="text-base sm:text-lg text-gray-800 leading-relaxed mb-3 max-w-2xl">
-              Source a proprietary £5 to £30 million UK target, structure the deal, and defend it to a voting
-              investment committee.
-            </p>
-            <p className="text-sm text-gray-600 mb-8 max-w-2xl">
-              The programme is running. Apply for the current intake, or speak to admissions about seats.
-            </p>
-            <div className="flex flex-wrap gap-3 mb-8">
-              <Button className="bg-black text-white hover:bg-gray-900" asChild>
-                <Link href={PROGRAMME.applySlug}>
-                  Apply for {PROGRAMME.shortName}
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-              <Button variant="outline" className="border-black text-black hover:bg-gray-100" asChild>
-                <a href="#curriculum">View curriculum</a>
-              </Button>
-            </div>
-            <nav aria-label="Programme sections" className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-              {pageLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="text-gray-600 hover:text-black underline-offset-4 hover:underline"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
-          </Reveal>
-        </div>
-      </section>
+      <ProgrammeHero
+        current="pgp"
+        kicker={PROGRAMME.shortName}
+        title="The Principal Programme"
+        seats={PROGRAMME.seats}
+        snapshotLabel="PGP Cohort Snapshot"
+        applyHref={`${PROGRAMME.applySlug}#application`}
+        applyLabel="Apply for PGP"
+        detailHref="#curriculum"
+        detailLabel="View curriculum"
+        paragraphs={[
+          "Forty-eight weeks. Source a proprietary £5 to £30 million UK target, structure the deal, and defend it to a voting investment committee.",
+          "For people who already execute deals and can build an LBO unaided. Five seats. This is not where a student starts.",
+          "Applications are read individually. Tuition is confirmed at offer stage.",
+        ]}
+      >
+        <nav aria-label="Programme sections" className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          {pageLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="text-gray-600 hover:text-black underline-offset-4 hover:underline"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      </ProgrammeHero>
 
       <section className="py-14 md:py-20 bg-black text-white border-b border-white/10" id="pillars">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">

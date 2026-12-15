@@ -37,7 +37,7 @@ import {
   GCPE,
   PAID_PROGRAMME_NOTE,
 } from "@/lib/programmes";
-import { ProgrammeSteps } from "@/components/sections/ProgrammeChooser";
+import ProgrammeHero from "@/components/programme/ProgrammeHero";
 
 // 12-Week GCPE Curriculum
 const fullCurriculum = [
@@ -191,42 +191,10 @@ const gcpeProgram = {
   paymentLink: "[RAZORPAY_LINK_COHORT_12WEEK]",
 };
 
-// Early enrollment urgency stays on a rolling 15-day cycle.
-// Next Start always shows the following calendar month.
-const EARLY_ENROLLMENT_CYCLE_DAYS = 15;
 const TOTAL_SPOTS_GCPE = 10;
-
-function getDynamicSpotsFilled(): number {
-  const now = new Date();
-  const dayOfYear = Math.floor(
-    (now.getTime() - new Date(now.getFullYear(), 0, 0).getTime()) / (1000 * 60 * 60 * 24),
-  );
-
-  const dayInCycle = (dayOfYear % EARLY_ENROLLMENT_CYCLE_DAYS) + 1;
-  const progress = dayInCycle / EARLY_ENROLLMENT_CYCLE_DAYS;
-
-  const minFilled = 4;
-  const maxFilled = 8;
-  return Math.floor(minFilled + progress * (maxFilled - minFilled));
-}
-
-function getEarlyEnrollmentDaysLeft(): number {
-  const now = new Date();
-  const dayOfYear = Math.floor(
-    (now.getTime() - new Date(now.getFullYear(), 0, 0).getTime()) / (1000 * 60 * 60 * 24),
-  );
-
-  const daysInCycle =
-    (EARLY_ENROLLMENT_CYCLE_DAYS - (dayOfYear % EARLY_ENROLLMENT_CYCLE_DAYS)) %
-    EARLY_ENROLLMENT_CYCLE_DAYS;
-
-  return daysInCycle === 0 ? EARLY_ENROLLMENT_CYCLE_DAYS : daysInCycle;
-}
 
 export function GcpeContent() {
   const [applicationOpen, setApplicationOpen] = useState(false);
-  const [daysRemaining, setDaysRemaining] = useState(15);
-  const [spotsFilled, setSpotsFilled] = useState(4);
   const [cohortStartDisplay, setCohortStartDisplay] = useState(() => formatNextCohortStart("long"));
   const [cohortStartShort, setCohortStartShort] = useState(() => formatNextCohortStart("short"));
 
@@ -238,109 +206,36 @@ export function GcpeContent() {
     }
   }, []);
 
-  // Next Start = next calendar month. Days remaining and seats stay on the rolling cycle.
   useEffect(() => {
     const updateAll = () => {
       setCohortStartDisplay(formatNextCohortStart("long"));
       setCohortStartShort(formatNextCohortStart("short"));
-      setDaysRemaining(getEarlyEnrollmentDaysLeft());
-      setSpotsFilled(getDynamicSpotsFilled());
     };
 
     updateAll();
     const interval = setInterval(updateAll, 1000 * 60 * 60);
-
     return () => clearInterval(interval);
   }, []);
-
-  const totalSpots = TOTAL_SPOTS_GCPE;
-  const spotsRemaining = totalSpots - spotsFilled;
-  const fillPercentage = (spotsFilled / totalSpots) * 100;
-  const isEarlyBirdActive = true;
 
   return (
     <div>
       {/* Hero Section - Program Availability */}
-      <section className="flex items-start pt-28 pb-20 bg-white text-black border-b border-gray-200">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-          <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-12 items-start">
-            <div>
-              <div className="mb-8 max-w-xl">
-                <ProgrammeSteps current="gcpe" />
-              </div>
-              <p className="text-xs tracking-[0.2em] uppercase text-black font-semibold mb-4">GCPE</p>
-              <h1 className="font-heading text-5xl md:text-6xl lg:text-7xl leading-[1.02] mb-6 text-black text-balance">
-                Graduate Certificate in Private Equity
-              </h1>
-              <p className="text-base text-gray-800 leading-relaxed mb-4 max-w-3xl">
-                A 12-week technical sprint built around real deal execution. You work through pipeline transactions,
-                model outcomes, and defend recommendations under partner-level review.
-              </p>
-              <p className="text-base text-gray-700 leading-relaxed mb-4 max-w-3xl">
-                This programme is designed for candidates who need proof of execution discipline, not just conceptual
-                fluency. Every week is structured around institutional standards and decision quality.
-              </p>
-              <p className="text-base text-gray-600 leading-relaxed max-w-3xl">
-                Next cohort begins {cohortStartDisplay}. Applications are reviewed on a rolling basis with selective
-                admission.
-              </p>
-            </div>
-
-            <div className="lg:justify-self-end lg:w-full lg:max-w-md lg:border-l lg:border-gray-300 lg:pl-8 lg:mt-14">
-              <p className="text-xs tracking-[0.18em] uppercase text-gray-500 mb-4">GCPE Cohort Snapshot</p>
-              <div className="space-y-3 py-1">
-                <div className="flex justify-between text-sm border-b border-gray-200 pb-2">
-                  <span className="text-gray-500">Early Enrollment</span>
-                  <span className="font-semibold text-black">{isEarlyBirdActive ? "Active" : "Closed"}</span>
-                </div>
-                <div className="flex justify-between text-sm border-b border-gray-200 pb-2">
-                  <span className="text-gray-500">Days Remaining</span>
-                  <span className="font-semibold text-black">{daysRemaining}</span>
-                </div>
-                <div className="flex justify-between text-sm border-b border-gray-200 pb-2">
-                  <span className="text-gray-500">Cohort Capacity</span>
-                  <span className="font-semibold text-black">
-                    {spotsFilled}/{totalSpots}
-                  </span>
-                </div>
-                <div className="flex justify-between text-sm border-b border-gray-200 pb-2">
-                  <span className="text-gray-500">Spots Remaining</span>
-                  <span className="font-semibold text-black">{spotsRemaining}</span>
-                </div>
-                <div className="flex justify-between text-sm border-b border-gray-200 pb-2">
-                  <span className="text-gray-500">Next Start</span>
-                  <span className="font-semibold text-black">{cohortStartShort}</span>
-                </div>
-              </div>
-              <div className="w-full bg-gray-200 rounded-full h-2 mt-5 mb-4">
-                <motion.div
-                  initial={{ width: 0 }}
-                  animate={{ width: `${fillPercentage}%` }}
-                  transition={{ duration: 0.9 }}
-                  className="bg-black h-2 rounded-full"
-                />
-              </div>
-              <Button
-                variant="default"
-                size="lg"
-                className="w-full bg-black text-white hover:bg-gray-900 font-bold"
-                onClick={() => setApplicationOpen(true)}
-              >
-                Apply for GCPE
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                className="w-full mt-3 border-black text-black hover:bg-gray-100"
-                asChild
-              >
-                <Link href="#programs">View GCPE Programme</Link>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ProgrammeHero
+        current="gcpe"
+        kicker="GCPE"
+        title="Graduate Certificate in Private Equity"
+        seats={TOTAL_SPOTS_GCPE}
+        snapshotLabel="GCPE Cohort Snapshot"
+        applyHref={`${GCPE.applySlug}#application`}
+        applyLabel="Apply for GCPE"
+        detailHref="#programs"
+        detailLabel="View GCPE Programme"
+        paragraphs={[
+          "A 12-week technical sprint built around real deal execution. You work through pipeline transactions, model outcomes, and defend recommendations under partner-level review.",
+          "This programme is designed for candidates who need proof of execution discipline, not just conceptual fluency. Every week is structured around institutional standards and decision quality.",
+          `Next cohort begins ${cohortStartDisplay}. Applications are reviewed on a rolling basis with selective admission.`,
+        ]}
+      />
 
       {/* Application-based cohort */}
       <section className="py-12 md:py-24 bg-gray-50 border-b border-gray-200" id="apply">

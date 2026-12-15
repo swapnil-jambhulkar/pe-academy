@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import ProgrammeHero from "@/components/programme/ProgrammeHero";
 import { APPRENTICESHIP, formatNextCohortStart, GCPE, PAID_PROGRAMME_NOTE } from "@/lib/programmes";
-import { ProgrammeSteps } from "@/components/sections/ProgrammeChooser";
 
 export const dynamic = "force-dynamic";
 
@@ -73,51 +73,22 @@ export default function ApprenticeshipPage() {
 
   return (
     <div>
-      <section className="pt-28 pb-16 bg-white text-black border-b border-gray-200">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
-          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-3">
-            {APPRENTICESHIP.fullName}
-          </p>
-          <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl leading-[1.05] mb-5 max-w-4xl">
-            Six weeks. The first model. One file you defend.
-          </h1>
-          <div className="mb-8 max-w-3xl">
-            <ProgrammeSteps current="apprenticeship" />
-          </div>
-          <p className="text-base sm:text-lg text-gray-800 leading-relaxed mb-3 max-w-2xl">
-            The PE Apprenticeship is the foundational programme for students and early-career candidates. It is not a
-            lecture series, and it is not a placement scheme.
-          </p>
-          <p className="text-sm text-gray-600 mb-8 max-w-2xl">
-            Remote. Weekend sessions. Eight to ten hours a week. Next cohort: {nextCohort}. {PAID_PROGRAMME_NOTE}
-          </p>
-          <div className="flex flex-wrap gap-3 mb-8">
-            <Button className="bg-black text-white hover:bg-gray-900" asChild>
-              <Link href={`${APPRENTICESHIP.applySlug}#application`}>
-                Apply for the Apprenticeship
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-            <Button variant="outline" className="border-black text-black hover:bg-gray-100" asChild>
-              <a href="#weeks">See the six weeks</a>
-            </Button>
-          </div>
-          <dl className="grid sm:grid-cols-3 gap-4 max-w-3xl text-sm">
-            <div className="border border-gray-200 p-4">
-              <dt className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gray-500 mb-1">Length</dt>
-              <dd className="text-black">{APPRENTICESHIP.duration}</dd>
-            </div>
-            <div className="border border-gray-200 p-4">
-              <dt className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gray-500 mb-1">Seats</dt>
-              <dd className="text-black">{APPRENTICESHIP.admissionsNote}</dd>
-            </div>
-            <div className="border border-gray-200 p-4">
-              <dt className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gray-500 mb-1">Hours</dt>
-              <dd className="text-black">8 to 10 a week</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
+      <ProgrammeHero
+        current="apprenticeship"
+        kicker="PE Apprenticeship"
+        title="Six-week foundational programme"
+        seats={APPRENTICESHIP.seats}
+        snapshotLabel="Apprenticeship Cohort Snapshot"
+        applyHref={`${APPRENTICESHIP.applySlug}#application`}
+        applyLabel="Apply for the Apprenticeship"
+        detailHref="#weeks"
+        detailLabel="See the six weeks"
+        paragraphs={[
+          "For students and early-career candidates. The opening six weeks of GCPE: a first LBO, a sector note, and one file.",
+          "Remote. Weekend sessions. Eight to ten hours a week. You do not need a finished model, or an investment banking seat.",
+          `Next cohort begins ${nextCohort}. Applications are read individually. ${PAID_PROGRAMME_NOTE}`,
+        ]}
+      />
 
       <section className="py-16 md:py-20 bg-gray-50 border-b border-gray-200">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
