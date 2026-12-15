@@ -56,51 +56,6 @@ type StepId = (typeof steps)[number]["id"];
 
 const stepIndex = (id: StepId) => steps.findIndex((step) => step.id === id);
 
-export function ProgrammeSteps({ current }: { current?: StepId }) {
-  return (
-    <ol className="grid grid-cols-3 gap-2 sm:gap-3 list-none p-0 m-0">
-      {steps.map((step, index) => {
-        const here = current === step.id;
-        return (
-          <li key={step.id}>
-            <Link
-              href={step.href}
-              aria-current={here ? "page" : undefined}
-              className={cn(
-                "block border px-2 py-3 sm:px-4 sm:py-4 text-center transition-colors",
-                here
-                  ? "border-black bg-black text-white"
-                  : "border-gray-200 bg-white text-black hover:border-black"
-              )}
-            >
-              <p className="font-heading text-2xl sm:text-3xl tabular-nums leading-none">{step.weeks}</p>
-              <p
-                className={cn(
-                  "mt-1 text-[10px] sm:text-xs uppercase tracking-[0.14em]",
-                  here ? "text-white/70" : "text-gray-500"
-                )}
-              >
-                weeks
-              </p>
-              <p className="mt-2 text-xs sm:text-sm font-medium leading-snug">{step.place}</p>
-              {here ? (
-                <p className="mt-1 text-[10px] uppercase tracking-[0.14em] text-white/70">You are here</p>
-              ) : (
-                <p className="mt-1 text-[10px] uppercase tracking-[0.14em] text-gray-400">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
-              )}
-              <span className="sr-only">
-                {step.name}. Step {index + 1} of 3.
-              </span>
-            </Link>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
 function ProgrammeDetail({ step, index }: { step: (typeof steps)[number]; index: number }) {
   return (
     <div aria-live="polite" className="mt-5 border border-black bg-white p-5 sm:p-6">

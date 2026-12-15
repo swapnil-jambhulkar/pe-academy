@@ -4,7 +4,6 @@ import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ProgrammeSteps } from "@/components/sections/ProgrammeChooser";
 import { APPRENTICESHIP, formatNextCohortStart, GCPE, PGP } from "@/lib/programmes";
 import { cohortDaysRemaining, cohortSeatsFilled } from "@/lib/cohort-snapshot";
 
@@ -84,9 +83,6 @@ export default function ProgrammeHero({
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-12 items-start">
           <div>
-            <div className="mb-8 max-w-xl">
-              <ProgrammeSteps current={current} />
-            </div>
             <p className="text-xs tracking-[0.2em] uppercase text-black font-semibold mb-4">{kicker}</p>
             <h1 className="font-heading text-5xl md:text-6xl lg:text-7xl leading-[1.02] mb-6 text-black text-balance">
               {title}
@@ -114,7 +110,7 @@ export default function ProgrammeHero({
             {children}
           </div>
 
-          <div className="lg:justify-self-end lg:w-full lg:max-w-md lg:border-l lg:border-gray-300 lg:pl-8 lg:mt-14">
+          <div className="lg:justify-self-end lg:w-full lg:max-w-md lg:border-l lg:border-gray-300 lg:pl-8">
             <p className="text-xs tracking-[0.18em] uppercase text-gray-500 mb-4">{snapshotLabel}</p>
             <div className="space-y-3 py-1">
               <SnapshotRow label="Early Enrollment" value="Active" />
