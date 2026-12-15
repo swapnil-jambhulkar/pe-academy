@@ -1,9 +1,10 @@
 type Seat = {
   seat: string;
+  sector?: string;
+  firm?: string | null;
   profile: string;
   name: string | null;
   title?: string | null;
-  firm?: string | null;
 };
 
 function Silhouette({ className }: { className: string }) {
@@ -44,17 +45,24 @@ function SeatAvatar({ name, dark }: { name: string | null; dark?: boolean }) {
 }
 
 function RedactedSeat({ member, week }: { member: Seat; week?: number }) {
+  const sector = member.sector ?? member.seat;
+
   return (
     <article className="border border-black bg-neutral-950 text-white h-full flex flex-col">
-      <div className="flex h-44 shrink-0 items-end justify-center pb-2 bg-neutral-800">
-        <Silhouette className="h-32 w-32 text-black" />
+      <div className="relative flex h-44 shrink-0 items-end justify-center pb-2 bg-neutral-800">
+        <p className="absolute top-3 inset-x-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
+          {sector}
+        </p>
+        <Silhouette className="h-32 w-32 text-neutral-950" />
       </div>
-      <div className="px-5 py-4 border-t border-white/10">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/50 mb-2">
+      <div className="px-5 py-4 border-t border-white/10 flex-1">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/70 mb-2">
           {week ? `Week ${week} · Redacted` : "Redacted"}
         </p>
-        <h3 className="font-heading text-base font-semibold leading-snug text-white">{member.profile}</h3>
-        <p className="mt-2 text-[10px] uppercase tracking-[0.16em] text-white/40">{member.seat}</p>
+        {member.firm ? (
+          <p className="font-heading text-lg font-semibold leading-snug text-white">{member.firm}</p>
+        ) : null}
+        <h3 className="mt-2 text-sm leading-snug text-white/85">{member.profile}</h3>
       </div>
     </article>
   );
