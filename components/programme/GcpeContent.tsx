@@ -5,13 +5,6 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import {
   Accordion,
   AccordionContent,
   AccordionItem,
@@ -26,9 +19,6 @@ import {
   Briefcase,
   Target,
   GraduationCap,
-  ClipboardList,
-  PenLine,
-  Phone,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -193,23 +183,28 @@ const gcpeProgram = {
 
 const TOTAL_SPOTS_GCPE = 10;
 
-export function GcpeContent() {
-  const [applicationOpen, setApplicationOpen] = useState(false);
-  const [cohortStartDisplay, setCohortStartDisplay] = useState(() => formatNextCohortStart("long"));
-  const [cohortStartShort, setCohortStartShort] = useState(() => formatNextCohortStart("short"));
+const pageLinks = [
+  { href: "#programme", label: "Programme" },
+  { href: "#curriculum", label: "Curriculum" },
+  { href: "#charter", label: "Charter" },
+  { href: "#admissions", label: "Admissions" },
+  { href: "#faq", label: "Questions" },
+  { href: "#apply", label: "Apply" },
+];
 
-  // Handle #apply anchor - open dialog when URL has #apply
-  useEffect(() => {
-    if (window.location.hash === "#apply") {
-      setApplicationOpen(true);
-      window.history.replaceState(null, "", window.location.pathname);
-    }
-  }, []);
+const formatFacts = [
+  { label: "Duration", value: "Twelve weeks" },
+  { label: "Seats", value: "Ten" },
+  { label: "Hours / week", value: "8 to 10" },
+  { label: "Tuition", value: "Confirmed at offer" },
+];
+
+export function GcpeContent() {
+  const [cohortStartDisplay, setCohortStartDisplay] = useState(() => formatNextCohortStart("long"));
 
   useEffect(() => {
     const updateAll = () => {
       setCohortStartDisplay(formatNextCohortStart("long"));
-      setCohortStartShort(formatNextCohortStart("short"));
     };
 
     updateAll();
@@ -224,171 +219,74 @@ export function GcpeContent() {
         current="gcpe"
         kicker="GCPE"
         title="Graduate Certificate in Private Equity"
+        titleSize="long"
         seats={TOTAL_SPOTS_GCPE}
         snapshotLabel="GCPE Cohort Snapshot"
         applyHref={`${GCPE.applySlug}#application`}
         applyLabel="Apply for GCPE"
-        detailHref="#programs"
-        detailLabel="View GCPE Programme"
+        detailHref="#curriculum"
+        detailLabel="View curriculum"
         paragraphs={[
-          "A 12-week technical sprint built around real deal execution. You work through pipeline transactions, model outcomes, and defend recommendations under partner-level review.",
-          "This programme is designed for candidates who need proof of execution discipline, not just conceptual fluency. Every week is structured around institutional standards and decision quality.",
-          `Next cohort begins ${cohortStartDisplay}. Applications are reviewed on a rolling basis with selective admission.`,
+          "Twelve weeks. Forensic modelling, commercial diligence, and a memorandum you defend.",
+          "For candidates who want the longer desk after the foundation, or who already have the basics. Ten seats.",
+          `Next cohort ${cohortStartDisplay}. Applications are read one by one. ${PAID_PROGRAMME_NOTE}`,
         ]}
-      />
-
-      {/* Application-based cohort */}
-      <section className="py-12 md:py-24 bg-gray-50 border-b border-gray-200" id="apply">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-8 md:mb-16"
-          >
-            <p className="text-xs font-semibold tracking-[0.2em] text-gray-500 uppercase mb-2 md:mb-4">
-              Admissions
-            </p>
-            <h2 className="text-2xl sm:text-3xl md:text-5xl font-heading font-bold text-black mb-4 md:mb-6">
-              Application-based cohort
-            </h2>
-            <div className="w-12 md:w-16 h-px bg-black mx-auto"></div>
-          </motion.div>
-
-          <div className="max-w-2xl mx-auto px-2 md:px-0">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
+      >
+        <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          {pageLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="text-gray-600 hover:text-black underline-offset-4 hover:underline"
             >
-              <div className="bg-white border border-gray-200 rounded-lg p-6 md:p-10 lg:p-12 text-center">
-                <p className="text-sm md:text-base text-gray-600 mb-4 md:mb-6 max-w-md mx-auto leading-relaxed">
-                  GCPE admits by application only. Submit your profile, complete the screening assignment, and receive
-                  an offer after the fit conversation with our programme team.
-                </p>
-                <p className="text-xs text-gray-500 mb-6 md:mb-8 max-w-md mx-auto leading-relaxed">
-                  {PAID_PROGRAMME_NOTE}
-                </p>
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      </ProgrammeHero>
 
-                <Button
-                  size="lg"
-                  className="w-full md:w-auto bg-black text-white hover:bg-gray-800 font-semibold px-8 md:px-10 py-5 md:py-6 text-sm md:text-base"
-                  onClick={() => setApplicationOpen(true)}
-                >
-                  Apply for GCPE
-                  <ArrowRight className="ml-2 h-4 w-4 md:h-5 md:w-5" />
-                </Button>
+      <section className="py-14 md:py-20 bg-black text-white border-b border-white/10 scroll-mt-24" id="programme">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-white/50 mb-3">Programme</p>
+          <h2 className="text-3xl sm:text-4xl font-heading font-bold text-white mb-3">Twelve weeks on the desk</h2>
+          <p className="text-base text-white/70 leading-relaxed max-w-3xl mb-8">{gcpeProgram.description}</p>
 
-                <p className="text-[10px] md:text-xs text-gray-400 mt-4 md:mt-6">
-                  10 places • Starts {cohortStartShort} • Selective admissions • Paid programme
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            {formatFacts.map((item) => (
+              <div key={item.label} className="border border-white/30 px-4 py-3 sm:px-5 sm:py-4" style={{ backgroundColor: "#141414" }}>
+                <p className="text-[10px] uppercase tracking-[0.14em] font-semibold mb-1" style={{ color: "#a3a3a3" }}>
+                  {item.label}
+                </p>
+                <p className="text-sm font-medium leading-snug" style={{ color: "#ffffff" }}>
+                  {item.value}
                 </p>
               </div>
-            </motion.div>
+            ))}
           </div>
-        </div>
-      </section>
 
-      {/* Program Tracks - Simplified */}
-      <section className="py-12 md:py-20 bg-white border-b border-gray-200" id="programs">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-8 md:mb-12"
-          >
-            <p className="text-xs font-semibold tracking-[0.2em] text-gray-500 uppercase mb-2 md:mb-4">
-              Programme Structure
-            </p>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-black mb-2 md:mb-4">
-              The GCPE Programme
-            </h2>
-            <p className="text-sm md:text-base text-gray-600 max-w-2xl mx-auto">
-              One 12-week Graduate Certificate cohort. Live deal work, advanced structuring, final examination.
-            </p>
-          </motion.div>
-
-          <div className="max-w-3xl mx-auto">
-            <Card className="border border-gray-200 overflow-hidden bg-black text-white">
-              <CardContent className="p-5 md:p-8 flex flex-col">
-                <div className="flex items-start justify-between mb-4 gap-4">
-                  <div>
-                    <p className="text-xs font-semibold tracking-[0.15em] uppercase mb-1 text-white/60">
-                      {gcpeProgram.duration}
-                    </p>
-                    <CardTitle className="text-xl font-heading text-white">{gcpeProgram.name}</CardTitle>
-                    <p className="text-xs text-white/50 mt-1">{gcpeProgram.spots}</p>
-                  </div>
-                  <span className="px-2 py-1 bg-white/10 text-white text-[10px] font-semibold uppercase rounded border border-white/20">
-                    {GCPE.admissionsNote}
-                  </span>
-                </div>
-
-                <CardDescription className="text-sm mb-4 leading-relaxed text-white/70">
-                  {gcpeProgram.description}
-                </CardDescription>
-                <ul className="space-y-2 mb-6 flex-1">
-                  {gcpeProgram.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <Check className="h-4 w-4 flex-shrink-0 mt-0.5 text-white/80" />
-                      <span className="text-sm text-white/80">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="space-y-2 mt-auto">
-                  <Button
-                    size="lg"
-                    className="w-full font-semibold bg-white text-black hover:bg-gray-100"
-                    onClick={() => setApplicationOpen(true)}
-                  >
-                    Apply Now
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="w-full text-xs text-white/60 hover:text-white hover:bg-white/10"
-                    asChild
-                  >
-                    <a
-                      href="#curriculum-gcpe"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        document.getElementById("curriculum-gcpe")?.scrollIntoView({ behavior: "smooth" });
-                      }}
-                    >
-                      View Full Curriculum
-                    </a>
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+          <ul className="mt-6 grid sm:grid-cols-2 gap-x-8 gap-y-2">
+            {gcpeProgram.features.map((feature) => (
+              <li key={feature} className="flex items-start gap-2 text-sm leading-snug" style={{ color: "#ffffff" }}>
+                <Check className="h-3.5 w-3.5 flex-shrink-0 mt-0.5" aria-hidden />
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       {/* Curriculum */}
-      <section id="curriculum-gcpe" className="py-20 bg-gray-50 border-b border-gray-200">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-2xl sm:text-3xl font-heading font-bold mb-3 text-black">
-              {gcpeProgram.name} - Detailed Curriculum
-            </h2>
-            <p className="text-base max-w-2xl mx-auto text-gray-600">
-              {gcpeProgram.duration} of structured learning, live deal work, and certification assessment
-            </p>
-          </motion.div>
+      <section id="curriculum" className="py-14 md:py-20 bg-gray-50 border-b border-gray-200 scroll-mt-24">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-3">Curriculum</p>
+          <h2 className="text-3xl sm:text-4xl font-heading font-bold text-black mb-3">
+            Foundations, the file, the structure, the exam
+          </h2>
+          <p className="text-base text-gray-700 leading-relaxed max-w-3xl mb-8">
+            Four phases. Open a week for the sessions and the work you hand in.
+          </p>
 
-          <div className="max-w-5xl mx-auto space-y-6">
+          <div className="space-y-6">
             {gcpeProgram.curriculum.map((phase, phaseIndex) => {
               const PhaseIcon = phase.icon;
               return (
@@ -445,35 +343,17 @@ export function GcpeContent() {
       </section>
 
       {/* Graduate Charter Certificate */}
-      <section className="py-12 md:py-20 bg-white border-b border-gray-200" id="certificate">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-8 md:mb-12"
-          >
-            <p className="text-xs font-semibold tracking-[0.2em] text-gray-500 uppercase mb-2 md:mb-4">
-              Credential
-            </p>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-black mb-3 md:mb-4">
-              The GCPE Graduate Charter
-            </h2>
-            <p className="text-sm md:text-base text-gray-600 max-w-2xl mx-auto">
-              Completing the 12-week programme and examination confers the Graduate Certificate in Private Equity.
-              The charter below is the credential awarded to successful candidates.
-            </p>
-          </motion.div>
+      <section className="py-14 md:py-20 bg-white border-b border-gray-200 scroll-mt-24" id="charter">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-3">Credential</p>
+          <h2 className="text-3xl sm:text-4xl font-heading font-bold text-black mb-3">The GCPE Graduate Charter</h2>
+          <p className="text-base text-gray-700 leading-relaxed max-w-3xl mb-8">
+            Completing the twelve-week programme and the examination confers the Graduate Certificate in Private
+            Equity. The charter below is the credential awarded to successful candidates.
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="max-w-5xl mx-auto"
-          >
-            <div className="relative w-full overflow-hidden border border-gray-200 bg-gray-50 shadow-[0_8px_40px_rgba(0,0,0,0.06)]">
+          <div>
+            <div className="relative w-full overflow-hidden border border-gray-200 bg-gray-50">
               <Image
                 src="/images/gcpe-graduate-charter.jpg"
                 alt="GCPE Graduate Charter certificate sample from Norland Academy"
@@ -484,216 +364,55 @@ export function GcpeContent() {
                 priority={false}
               />
             </div>
-            <p className="text-center text-xs text-gray-500 mt-4 md:mt-6">
+            <p className="text-xs text-gray-500 mt-4">
               Sample Graduate Charter. Candidate name and certificate number are issued on successful completion.
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* Admissions Process */}
-      <section className="py-12 md:py-16 bg-gray-50 border-b border-gray-200" id="admissions">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-8 md:mb-12"
-          >
-            <p className="text-xs font-semibold tracking-[0.2em] text-gray-500 uppercase mb-2">
-              Selection Process
-            </p>
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-heading font-bold text-black mb-2">
-              Admissions Process
-            </h2>
-            <p className="text-sm text-gray-600 max-w-lg mx-auto">
-              Our selective process ensures committed professionals.
-            </p>
-          </motion.div>
-
-          <div className="max-w-4xl mx-auto">
-            {/* 3-Step Process */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 relative">
-              {/* Connecting Line - Desktop */}
-              <div className="hidden md:block absolute top-6 left-[20%] right-[20%] h-px bg-gray-200 z-0"></div>
-              
-              {/* Step 1: Application */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.1 }}
-                className="relative z-10 flex md:flex-col items-center md:text-center gap-4 md:gap-0"
-              >
-                <div className="w-10 h-10 md:w-12 md:h-12 bg-black text-white rounded-full flex items-center justify-center flex-shrink-0 md:mx-auto md:mb-4">
-                  <ClipboardList className="h-4 w-4 md:h-5 md:w-5" />
-                </div>
-                <div>
-                  <h3 className="text-base md:text-lg font-heading font-bold text-black mb-1 md:mb-2">Application</h3>
-                  <p className="text-sm text-gray-600">
-                    Submit your profile and cover letter.
-                  </p>
-                </div>
-              </motion.div>
-
-              {/* Step 2: Assignment */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="relative z-10 flex md:flex-col items-center md:text-center gap-4 md:gap-0"
-              >
-                <div className="w-10 h-10 md:w-12 md:h-12 bg-black text-white rounded-full flex items-center justify-center flex-shrink-0 md:mx-auto md:mb-4">
-                  <PenLine className="h-4 w-4 md:h-5 md:w-5" />
-                </div>
-                <div>
-                  <h3 className="text-base md:text-lg font-heading font-bold text-black mb-1 md:mb-2">Assignment</h3>
-                  <p className="text-sm text-gray-600">
-                    Brief deal screening task.
-                  </p>
-                </div>
-              </motion.div>
-
-              {/* Step 3: Partner Call */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-                className="relative z-10 flex md:flex-col items-center md:text-center gap-4 md:gap-0"
-              >
-                <div className="w-10 h-10 md:w-12 md:h-12 bg-black text-white rounded-full flex items-center justify-center flex-shrink-0 md:mx-auto md:mb-4">
-                  <Phone className="h-4 w-4 md:h-5 md:w-5" />
-                </div>
-                <div>
-                  <h3 className="text-base md:text-lg font-heading font-bold text-black mb-1 md:mb-2">Partner Call</h3>
-                  <p className="text-sm text-gray-600">
-                    Final fit conversation with Swapnil.
-                  </p>
-                </div>
-              </motion.div>
+      <section className="py-14 md:py-20 bg-gray-50 border-b border-gray-200 scroll-mt-24" id="admissions">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-3">Admissions</p>
+              <h2 className="text-3xl sm:text-4xl font-heading font-bold text-black mb-3">How applications move</h2>
+              <p className="text-base text-gray-700 leading-relaxed max-w-3xl">
+                Ten seats. Submit the file, complete a short screening task, then a fit conversation. Most
+                applications are declined. A decision usually takes five to seven days.
+              </p>
             </div>
-
-            {/* Timeline + CTA */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="mt-8 md:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-6"
-            >
-              <div className="inline-flex items-center gap-2 text-xs md:text-sm text-gray-500">
-                <Clock className="h-4 w-4" />
-                <span>5-7 days to decision</span>
-              </div>
-              <Button
-                className="w-full sm:w-auto bg-black text-white hover:bg-gray-900 font-semibold"
-                onClick={() => setApplicationOpen(true)}
-              >
-                Start Application
+            <Button className="bg-black text-white hover:bg-gray-900" asChild>
+              <Link href={`${GCPE.applySlug}#application`}>
+                Apply for GCPE
                 <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-            </motion.div>
+              </Link>
+            </Button>
           </div>
+          <ol className="grid gap-px overflow-hidden border border-gray-200 bg-gray-200 md:grid-cols-3">
+            {[
+              { step: "01", title: "Application", body: "Profile and a cover letter." },
+              { step: "02", title: "Assignment", body: "A short deal screening task." },
+              { step: "03", title: "Fit conversation", body: "A call with Swapnil before any offer." },
+            ].map((item) => (
+              <li key={item.step} className="bg-white px-4 py-4 sm:px-5 sm:py-5">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gray-500">{item.step}</p>
+                <p className="mt-2 font-heading text-lg font-semibold text-black">{item.title}</p>
+                <p className="mt-1.5 text-sm leading-snug text-gray-700">{item.body}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* CTA After Admissions */}
-      <section className="py-12 md:py-20 bg-black text-white">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white mb-3 md:mb-4">
-                Ready for the next cohort?
-              </h2>
-              <p className="text-sm md:text-lg text-white/80 mb-6 md:mb-8">
-                Join the GCPE sprint and work under personalised mentorship from a PE founder.
-              </p>
-              <Button
-                variant="default"
-                size="lg"
-                className="w-full sm:w-auto bg-white text-black hover:bg-gray-100 text-base md:text-lg font-bold px-6 md:px-8 py-5 md:py-6 uppercase tracking-wide"
-                onClick={() => setApplicationOpen(true)}
-              >
-                Apply Now
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Application Dialog */}
-      <Dialog open={applicationOpen} onOpenChange={setApplicationOpen}>
-        <DialogContent className="max-w-2xl">
-          <DialogHeader>
-            <DialogTitle>Apply for GCPE</DialogTitle>
-            <DialogDescription>
-              The application is on this site. GCPE is already selected. We review every file. Most are declined.
-            </DialogDescription>
-          </DialogHeader>
-          <div className="space-y-6 py-4">
-            <div className="text-center space-y-4">
-              <p className="text-gray-700 text-base">
-                Continue to the form. You do not need a completed LBO to apply for GCPE.
-              </p>
-              <Button
-                variant="default"
-                size="lg"
-                className="w-full bg-black text-white hover:bg-gray-800 text-lg font-bold px-8 py-6"
-                asChild
-              >
-                <Link href={`${GCPE.applySlug}#application`}>
-                  Continue to the GCPE application
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
-            </div>
-            <div className="border-t pt-4">
-              <p className="text-sm text-gray-500 text-center">
-                Having trouble? Contact us at{" "}
-                <a href="mailto:admissions@norlandacademy.com" className="text-black underline">
-                  admissions@norlandacademy.com
-                </a>
-              </p>
-            </div>
-          </div>
-        </DialogContent>
-      </Dialog>
-
-      {/* FAQ Section */}
-      <section id="faq" className="pt-24 pb-20 bg-gray-50">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold text-black mb-4">
-              Frequently Asked Questions
-            </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Everything you need to know about our programs.
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="max-w-3xl mx-auto"
-          >
-            <Accordion type="single" collapsible className="w-full">
+      <section id="faq" className="py-14 md:py-20 bg-white border-b border-gray-200 scroll-mt-24">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-3">Questions</p>
+          <h2 className="text-3xl sm:text-4xl font-heading font-bold text-black mb-3">Before you apply</h2>
+          <p className="text-base text-gray-700 leading-relaxed max-w-3xl mb-8">
+            Admissions, time, and what the twelve weeks ask of you.
+          </p>
+          <Accordion type="single" collapsible className="w-full border-t border-gray-200">
               {[
                 {
                   question: "What is the admissions process?",
@@ -771,7 +490,24 @@ export function GcpeContent() {
                 </AccordionItem>
               ))}
             </Accordion>
-          </motion.div>
+        </div>
+      </section>
+
+      <section className="py-14 md:py-20 bg-black text-white scroll-mt-24" id="apply">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl text-center">
+          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-white/50 mb-3">Next step</p>
+          <h2 className="font-heading font-bold text-white text-2xl sm:text-4xl mb-4">
+            Apply for the current GCPE cohort
+          </h2>
+          <p className="text-white/75 mb-8 max-w-2xl mx-auto leading-relaxed">
+            Ten seats. Next start {cohortStartDisplay}. You are not charged on this form. {PAID_PROGRAMME_NOTE}
+          </p>
+          <Button className="bg-white text-black hover:bg-gray-100" asChild>
+            <Link href={`${GCPE.applySlug}#application`}>
+              Apply for GCPE
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
+          </Button>
         </div>
       </section>
     </div>

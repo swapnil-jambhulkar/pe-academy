@@ -24,18 +24,21 @@ export default function ApprenticeshipFit() {
               aria-pressed={on}
               onClick={() => setSelected(seat.id)}
               className={cn(
-                "border bg-white p-5 text-left font-heading text-lg font-semibold leading-snug transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2",
-                on ? "border-black shadow-[4px_4px_0_0_#000] -translate-y-0.5" : "border-gray-200 hover:border-black"
+                "border p-5 text-left font-heading text-lg font-semibold leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black",
+                on ? "border-white" : "border-white/30 hover:border-white"
               )}
+              style={{ backgroundColor: "#141414", color: "#ffffff" }}
             >
               {seat.label}
             </button>
           );
         })}
       </div>
-      <div aria-live="polite" className="border border-black bg-white p-6 md:p-8">
-        <p className="text-base text-gray-800 leading-relaxed max-w-3xl mb-6">{active.answer}</p>
-        <Button className="bg-black text-white hover:bg-gray-900" asChild>
+      <div aria-live="polite" className="border border-white/30 p-6 md:p-8" style={{ backgroundColor: "#141414" }}>
+        <p className="text-base leading-relaxed max-w-3xl mb-6" style={{ color: "#ffffff" }}>
+          {active.answer}
+        </p>
+        <Button className="bg-white text-black hover:bg-gray-100" asChild>
           <Link href={`${APPRENTICESHIP.applySlug}#application`}>
             Apply for the Apprenticeship
             <ArrowRight className="ml-2 h-4 w-4" />

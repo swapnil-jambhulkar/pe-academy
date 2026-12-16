@@ -35,6 +35,8 @@ type ProgrammeHeroProps = {
   applyLabel: string;
   detailHref: string;
   detailLabel: string;
+  /** Long names step down so the hero block stays the same size as PGP. */
+  titleSize?: "display" | "fit" | "long";
   children?: ReactNode;
 };
 
@@ -58,6 +60,7 @@ export default function ProgrammeHero({
   applyLabel,
   detailHref,
   detailLabel,
+  titleSize = "display",
   children,
 }: ProgrammeHeroProps) {
   const [daysRemaining, setDaysRemaining] = useState(() => cohortDaysRemaining());
@@ -84,7 +87,15 @@ export default function ProgrammeHero({
         <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-12 items-start">
           <div>
             <p className="text-xs tracking-[0.2em] uppercase text-black font-semibold mb-4">{kicker}</p>
-            <h1 className="font-heading text-5xl md:text-6xl lg:text-7xl leading-[1.02] mb-6 text-black text-balance">
+            <h1
+              className={
+                titleSize === "long"
+                  ? "font-heading text-4xl sm:text-5xl lg:text-5xl leading-[1.05] mb-6 text-black text-balance"
+                  : titleSize === "fit"
+                    ? "font-heading text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mb-6 text-black text-balance"
+                    : "font-heading text-5xl md:text-6xl lg:text-7xl leading-[1.02] mb-6 text-black text-balance"
+              }
+            >
               {title}
             </h1>
             {paragraphs.map((paragraph) => (
