@@ -251,19 +251,23 @@ export function GcpeContent() {
           <h2 className="text-3xl sm:text-4xl font-heading font-bold text-white mb-3">Twelve weeks on the desk</h2>
           <p className="text-base text-white/70 leading-relaxed max-w-3xl mb-8">{gcpeProgram.description}</p>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 border border-white/20 bg-white/10 gap-px">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             {formatFacts.map((item) => (
-              <div key={item.label} className="bg-black px-4 py-3 sm:px-5 sm:py-4">
-                <p className="text-[10px] uppercase tracking-[0.14em] font-semibold text-white/50 mb-1">{item.label}</p>
-                <p className="text-sm font-medium text-white leading-snug">{item.value}</p>
+              <div key={item.label} className="border border-white/30 px-4 py-3 sm:px-5 sm:py-4" style={{ backgroundColor: "#141414" }}>
+                <p className="text-[10px] uppercase tracking-[0.14em] font-semibold mb-1" style={{ color: "#a3a3a3" }}>
+                  {item.label}
+                </p>
+                <p className="text-sm font-medium leading-snug" style={{ color: "#ffffff" }}>
+                  {item.value}
+                </p>
               </div>
             ))}
           </div>
 
           <ul className="mt-6 grid sm:grid-cols-2 gap-x-8 gap-y-2">
             {gcpeProgram.features.map((feature) => (
-              <li key={feature} className="flex items-start gap-2 text-sm text-white/80 leading-snug">
-                <Check className="h-3.5 w-3.5 flex-shrink-0 mt-0.5 text-white" aria-hidden />
+              <li key={feature} className="flex items-start gap-2 text-sm leading-snug" style={{ color: "#ffffff" }}>
+                <Check className="h-3.5 w-3.5 flex-shrink-0 mt-0.5" aria-hidden />
                 <span>{feature}</span>
               </li>
             ))}
