@@ -3,7 +3,7 @@
 export const PAID_PROGRAMME_NOTE = "Tuition is confirmed at offer stage.";
 
 /** Official Academy application form (Google Forms). Responses collect in the linked sheet. */
-export const APPLY_FORM_URL = "https://forms.gle/TAnLstv7bMcbSVHs8";
+export const APPLY_FORM_URL = "https://forms.gle/KNGYMiFAVYg6j72u8";
 
 /** First day of the calendar month after `from` (default: now). */
 export function getNextCohortStartDate(from: Date = new Date()): Date {
