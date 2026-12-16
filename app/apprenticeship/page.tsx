@@ -87,11 +87,11 @@ export default function ApprenticeshipPage() {
         </nav>
       </ProgrammeHero>
 
-      <section id="fit" className="py-16 md:py-20 bg-gray-50 border-b border-gray-200 scroll-mt-24">
+      <section id="fit" className="py-14 md:py-20 bg-black text-white border-b border-white/10 scroll-mt-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
-          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-3">Is this you</p>
-          <h2 className="text-3xl sm:text-4xl font-heading font-bold text-black mb-4">You can start from here.</h2>
-          <p className="text-base text-gray-700 leading-relaxed max-w-3xl mb-10">
+          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-white/50 mb-3">Is this you</p>
+          <h2 className="text-3xl sm:text-4xl font-heading font-bold text-white mb-4">You can start from here.</h2>
+          <p className="text-base text-white/70 leading-relaxed max-w-3xl mb-10">
             Select the line that sounds like you.
           </p>
           <ApprenticeshipFit />
