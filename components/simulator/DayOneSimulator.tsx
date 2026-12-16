@@ -4,6 +4,7 @@ import { useReducer, useMemo, useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { APPLY_FORM_URL } from "@/lib/programmes";
 import {
   Mail,
   Inbox,
@@ -57,7 +58,7 @@ export default function DayOneSimulator() {
       return {
         title: "You are operating at a strong analyst baseline.",
         body: "You may be ready to apply for PGP. Submit your application with a sector thesis and transaction reflection.",
-        primaryHref: "/apply",
+        primaryHref: APPLY_FORM_URL,
         primaryLabel: "Apply for PGP",
         secondaryHref: "/pgp",
         secondaryLabel: "Read the PGP",
@@ -69,7 +70,7 @@ export default function DayOneSimulator() {
         body: "Review the PGP structure and consider whether you can commit ten to twelve hours per week before applying.",
         primaryHref: "/pgp",
         primaryLabel: "Read the PGP",
-        secondaryHref: "/apply",
+        secondaryHref: APPLY_FORM_URL,
         secondaryLabel: "Apply anyway",
       };
     }

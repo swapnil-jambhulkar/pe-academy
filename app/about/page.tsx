@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { PROGRAMME } from "@/lib/programmes";
+import { APPLY_FORM_URL, PROGRAMME } from "@/lib/programmes";
 
 export default function AboutPage() {
   return (
@@ -86,7 +86,7 @@ export default function AboutPage() {
               </Link>
             </Button>
             <Button variant="outline" className="border-white/40 text-white hover:bg-white/10" asChild>
-              <Link href="/apply">Apply</Link>
+              <Link href={APPLY_FORM_URL}>Apply</Link>
             </Button>
           </div>
         </div>

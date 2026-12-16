@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { APPLY_FORM_URL } from "@/lib/programmes";
 
 export default function FloatingCTA() {
   const [isVisible, setIsVisible] = useState(false);
@@ -44,7 +45,7 @@ export default function FloatingCTA() {
           asChild
           className="w-full bg-black text-white hover:bg-gray-800 font-semibold"
         >
-          <Link href="/apply?track=pgp">
+          <Link href={APPLY_FORM_URL}>
             Apply
             <ArrowRight className="ml-2 h-4 w-4" />
           </Link>

@@ -6,6 +6,16 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: "/apply",
+        destination: "https://forms.gle/TAnLstv7bMcbSVHs8",
+        permanent: false,
+      },
+      {
+        source: "/apply/:path*",
+        destination: "https://forms.gle/TAnLstv7bMcbSVHs8",
+        permanent: false,
+      },
+      {
         source: "/cohort",
         destination: "/apprenticeship",
         permanent: false,
