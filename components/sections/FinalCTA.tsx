@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import Reveal from "@/components/ui/reveal";
-import { PROGRAMME } from "@/lib/programmes";
+import { APPLY_FORM_URL, PROGRAMME } from "@/lib/programmes";
 
 export default function FinalCTA() {
   return (
@@ -28,7 +28,7 @@ export default function FinalCTA() {
             asChild
             className="bg-white text-black hover:bg-gray-100 font-semibold transition-transform hover:-translate-y-0.5"
           >
-            <Link href="/apply?track=pgp">Apply for PGP</Link>
+            <Link href={APPLY_FORM_URL}>Apply for PGP</Link>
           </Button>
         </Reveal>
       </div>

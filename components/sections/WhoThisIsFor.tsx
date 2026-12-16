@@ -5,6 +5,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import Reveal from "@/components/ui/reveal";
+import { APPLY_FORM_URL } from "@/lib/programmes";
 
 type Persona = {
   id: string;
@@ -72,7 +73,7 @@ const otherPaths = [
     seat: "B",
     role: "Need the model taught",
     line: "PGP assumes you can build an LBO unaided. The Technical Bootcamp teaches the first model.",
-    href: "/apply?track=apprenticeship",
+    href: APPLY_FORM_URL,
     cta: "Apply for the Technical Bootcamp",
   },
   {
@@ -151,7 +152,7 @@ export default function WhoThisIsFor() {
               </p>
               <p className="text-sm text-gray-800 leading-relaxed mb-4">{active.fit}</p>
               <Button size="sm" className="bg-black text-white hover:bg-gray-900" asChild>
-                <Link href="/apply?track=pgp">Apply for PGP</Link>
+                <Link href={APPLY_FORM_URL}>Apply for PGP</Link>
               </Button>
             </div>
           </div>

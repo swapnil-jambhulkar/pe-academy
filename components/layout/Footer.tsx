@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Linkedin, Mail } from "lucide-react";
+import { APPLY_FORM_URL } from "@/lib/programmes";
 
 const linkGroups = [
   {
@@ -8,7 +9,7 @@ const linkGroups = [
       { label: "Technical Bootcamp", href: "/apprenticeship" },
       { label: "GCPE", href: "/gcpe" },
       { label: "PGP", href: "/pgp" },
-      { label: "Apply", href: "/apply" },
+      { label: "Apply", href: APPLY_FORM_URL },
     ],
   },
   {

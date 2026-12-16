@@ -47,7 +47,7 @@ export const ACADEMY_SHARED = {
 export const APPRENTICESHIP = {
   id: "apprenticeship",
   slug: "/apprenticeship",
-  applySlug: "/apply?track=apprenticeship",
+  applySlug: APPLY_FORM_URL,
   shortName: "Technical Bootcamp",
   name: "Private Equity Technical Bootcamp",
   fullName: "Private Equity Technical Bootcamp, six weeks",
@@ -67,7 +67,7 @@ export const APPRENTICESHIP = {
 export const GCPE = {
   id: "gcpe",
   slug: "/gcpe",
-  applySlug: "/apply?track=gcpe",
+  applySlug: APPLY_FORM_URL,
   shortName: "GCPE",
   name: "Graduate Certificate in Private Equity",
   fullName: "GCPE · Graduate Certificate in Private Equity",
@@ -90,7 +90,7 @@ export const GCPE = {
 export const PGP = {
   id: "pgp",
   slug: "/pgp",
-  applySlug: "/apply?track=pgp",
+  applySlug: APPLY_FORM_URL,
   shortName: "PGP",
   name: "Post-Graduate Programme",
   fullName: "PGP · Post-Graduate Programme",
@@ -112,7 +112,7 @@ export const PGP = {
 export const PROGRAMME = {
   id: "pgp",
   slug: "/pgp",
-  applySlug: "/apply?track=pgp",
+  applySlug: APPLY_FORM_URL,
   shortName: "PGP",
   name: "The Principal Programme",
   fullName: "PGP · The Principal Programme",

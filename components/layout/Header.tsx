@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { APPLY_FORM_URL } from "@/lib/programmes";
 
 const navItems = [
   { label: "Technical Bootcamp", href: "/apprenticeship" },
@@ -103,7 +104,7 @@ export default function Header() {
               asChild
               className="ml-4 bg-white text-black hover:bg-gray-200 font-bold transition-transform hover:-translate-y-0.5"
             >
-              <Link href="/apply">Apply</Link>
+              <Link href={APPLY_FORM_URL}>Apply</Link>
             </Button>
           </div>
 
@@ -141,7 +142,7 @@ export default function Header() {
               asChild
               className="w-full mt-3 bg-white text-black hover:bg-gray-200 font-bold"
             >
-              <Link href="/apply">Apply</Link>
+              <Link href={APPLY_FORM_URL}>Apply</Link>
             </Button>
           </div>
         )}
