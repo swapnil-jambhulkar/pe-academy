@@ -7,12 +7,12 @@ const nextConfig = {
     return [
       {
         source: "/apply",
-        destination: "https://forms.gle/TAnLstv7bMcbSVHs8",
+        destination: "https://forms.gle/KNGYMiFAVYg6j72u8",
         permanent: false,
       },
       {
         source: "/apply/:path*",
-        destination: "https://forms.gle/TAnLstv7bMcbSVHs8",
+        destination: "https://forms.gle/KNGYMiFAVYg6j72u8",
         permanent: false,
       },
       {
