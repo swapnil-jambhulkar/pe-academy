@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { getSpreadsheetId } from "@/lib/google/sheet-config";
 
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 
@@ -48,8 +49,7 @@ export function getGoogleServiceAccountConfig(): ServiceAccountConfig | null {
 
 export function isGoogleApiConfigured(): boolean {
   const account = getGoogleServiceAccountConfig();
-  const spreadsheetId = process.env.GOOGLE_SPREADSHEET_ID?.trim();
-  return Boolean(account && spreadsheetId);
+  return Boolean(account && getSpreadsheetId());
 }
 
 export async function getGoogleAccessToken(scopes: string[]): Promise<string> {

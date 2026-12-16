@@ -1,19 +1,14 @@
 import { getGoogleAccessToken } from "@/lib/google/auth";
 import {
   DEFAULT_SPREADSHEET_TITLE,
+  getSpreadsheetId,
   SUBMISSION_SHEETS,
   type SubmissionSheetName,
 } from "@/lib/google/sheet-config";
 
 const SHEETS_SCOPE = "https://www.googleapis.com/auth/spreadsheets";
 
-export function getSpreadsheetId(): string {
-  const spreadsheetId = process.env.GOOGLE_SPREADSHEET_ID?.trim();
-  if (!spreadsheetId) {
-    throw new Error("GOOGLE_SPREADSHEET_ID is not set.");
-  }
-  return spreadsheetId;
-}
+export { getSpreadsheetId } from "@/lib/google/sheet-config";
 
 export async function createNorlandSubmissionsSpreadsheet(): Promise<{ spreadsheetId: string; url: string }> {
   const accessToken = await getGoogleAccessToken([SHEETS_SCOPE]);
