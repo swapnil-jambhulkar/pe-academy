@@ -47,7 +47,7 @@ export default function AboutPage() {
           <h2 className="text-2xl sm:text-3xl font-heading font-bold text-black mb-6">What we offer</h2>
           <ul className="space-y-4 text-gray-800 leading-relaxed list-disc pl-5">
             <li>
-              <span className="font-semibold text-black">PE Apprenticeship</span>: a six-week foundational programme
+              <span className="font-semibold text-black">Private Equity Technical Bootcamp</span>: a six-week foundational programme
               for students and early-career candidates
             </li>
             <li>

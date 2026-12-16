@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { label: "Apprenticeship", href: "/apprenticeship" },
+  { label: "Technical Bootcamp", href: "/apprenticeship" },
   { label: "GCPE", href: "/gcpe" },
   { label: "PGP", href: "/pgp" },
   { label: "About", href: "/about" },

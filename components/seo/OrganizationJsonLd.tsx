@@ -5,7 +5,7 @@ const organizationSchema = {
   url: "https://norlandacademy.com",
   email: "admissions@norlandacademy.com",
   description:
-    "Six-week PE Apprenticeship for students and early-career candidates. Twelve-week GCPE. Forty-eight week PGP.",
+    "Six-week Private Equity Technical Bootcamp for students and early-career candidates. Twelve-week GCPE. Forty-eight week PGP.",
   parentOrganization: {
     "@type": "Organization",
     name: "Stator Capital",

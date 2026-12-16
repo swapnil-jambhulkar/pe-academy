@@ -37,13 +37,13 @@ function followingStartLabel(): string {
 
 export async function generateMetadata(): Promise<Metadata> {
   const nextCohort = formatNextCohortStart("long");
-  const description = `PE Apprenticeship: six weeks for students and early-career candidates. A first model, a short industry note, and a yes or no on one company. Next start ${nextCohort}. Twenty seats.`;
+  const description = `Private Equity Technical Bootcamp: six weeks for students and early-career candidates. A first model, a short industry note, and a yes or no on one company. Next start ${nextCohort}. Twenty seats.`;
   return {
-    title: "PE Apprenticeship | 6-Week Foundational Programme",
+    title: "Private Equity Technical Bootcamp",
     description,
     alternates: { canonical: "/apprenticeship" },
     openGraph: {
-      title: "PE Apprenticeship | Norland Academy",
+      title: "Private Equity Technical Bootcamp | Norland Academy",
       description,
       url: "/apprenticeship",
       type: "website",
@@ -59,12 +59,12 @@ export default function ApprenticeshipPage() {
     <div>
       <ProgrammeHero
         current="apprenticeship"
-        kicker="PE Apprenticeship"
+        kicker="Private Equity Technical Bootcamp"
         title="Six weeks. Your first buyout model."
         seats={APPRENTICESHIP.seats}
-        snapshotLabel="Apprenticeship Cohort Snapshot"
+        snapshotLabel="Bootcamp cohort snapshot"
         applyHref={`${APPRENTICESHIP.applySlug}#application`}
-        applyLabel="Apply for the Apprenticeship"
+        applyLabel="Apply for the Technical Bootcamp"
         detailHref="#weeks"
         detailLabel="Open the six weeks"
         titleSize="fit"
@@ -176,7 +176,7 @@ export default function ApprenticeshipPage() {
           </p>
           <Button size="lg" className="bg-white text-black hover:bg-gray-100 font-bold" asChild>
             <Link href={`${APPRENTICESHIP.applySlug}#application`}>
-              Apply for the Apprenticeship
+              Apply for the Technical Bootcamp
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </Button>

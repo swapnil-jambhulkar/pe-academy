@@ -76,7 +76,7 @@ export default function Hero() {
                 className="border-black text-black hover:bg-gray-100 hover:text-black"
                 asChild
               >
-                <Link href="/apprenticeship">Breaking in? The Apprenticeship</Link>
+                <Link href="/apprenticeship">Breaking in? The Technical Bootcamp</Link>
               </Button>
             </div>
             <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm">

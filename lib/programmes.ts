@@ -26,7 +26,7 @@ export const NEXT_COHORT_START = formatNextCohortStart("long");
 
 export const ACADEMY_SHARED = {
   intro:
-    "Three programmes, in order. Six weeks is the PE Apprenticeship, for students and early-career candidates. Twelve weeks is GCPE, the technical sprint. Forty-eight weeks is PGP, for people who already execute deals. None of them is a lecture course.",
+    "Three programmes, in order. Six weeks is the Private Equity Technical Bootcamp, for students and early-career candidates. Twelve weeks is GCPE, the technical sprint. Forty-eight weeks is PGP, for people who already execute deals. None of them is a lecture course.",
   outcomes: [
     {
       title: "Work you do",
@@ -43,17 +43,17 @@ export const ACADEMY_SHARED = {
   ],
 } as const;
 
-/** PE Apprenticeship: 6-week foundational programme for students and early-career candidates. */
+/** Private Equity Technical Bootcamp: 6-week foundational programme. Public URL stays /apprenticeship. */
 export const APPRENTICESHIP = {
   id: "apprenticeship",
   slug: "/apprenticeship",
   applySlug: "/apply?track=apprenticeship",
-  shortName: "Apprenticeship",
-  name: "PE Apprenticeship",
-  fullName: "PE Apprenticeship · 6-Week Foundational Programme",
+  shortName: "Technical Bootcamp",
+  name: "Private Equity Technical Bootcamp",
+  fullName: "Private Equity Technical Bootcamp, six weeks",
   weeks: 6,
   duration: "Six weeks",
-  formatLabel: "6-Week Foundational Programme",
+  formatLabel: "Six-week technical bootcamp",
   seats: 20,
   tagline: "For students and early-career candidates. The work starts here.",
   admissionsNote: "Twenty seats. By application.",

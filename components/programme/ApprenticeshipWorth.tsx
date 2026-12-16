@@ -31,7 +31,7 @@ export default function ApprenticeshipWorth() {
             He reads the model and the company note.
           </p>
           <p className="mt-3 text-sm text-gray-600 leading-relaxed">
-            Stator is working towards its first completion. The apprenticeship does not claim a record of closed deals.
+            Stator is working towards its first completion. The bootcamp does not claim a record of closed deals.
             It claims the work you do in these six weeks.
           </p>
         </div>

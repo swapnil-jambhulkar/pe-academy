@@ -422,17 +422,17 @@ export function GcpeContent() {
                 {
                   question: "Do I need prior finance experience?",
                   answer:
-                    "Students and early-career candidates start with the PE Apprenticeship, six weeks. GCPE is the twelve-week technical sprint. Basic Excel is enough to begin the Apprenticeship. You do not need an investment banking seat.",
+                    "Students and early-career candidates start with the Private Equity Technical Bootcamp, six weeks. GCPE is the twelve-week technical sprint. Basic Excel is enough to begin the Bootcamp. You do not need an investment banking seat.",
                 },
                 {
                   question: "Are the programmes free?",
                   answer:
-                    "No. The Apprenticeship, GCPE, and PGP are paid programmes. The Day One Simulator is free. Tuition for cohort programmes is confirmed at offer stage after your application is reviewed.",
+                    "No. The Technical Bootcamp, GCPE, and PGP are paid programmes. The Day One Simulator is free. Tuition for cohort programmes is confirmed at offer stage after your application is reviewed.",
                 },
                 {
                   question: "How does admissions work?",
                   answer:
-                    "The Apprenticeship, GCPE, and PGP are paid, application-based cohorts. Submit your application. Offers are issued selectively after review. Contact admissions for programme documentation if your employer requires it.",
+                    "The Technical Bootcamp, GCPE, and PGP are paid, application-based cohorts. Submit your application. Offers are issued selectively after review. Contact admissions for programme documentation if your employer requires it.",
                 },
                 {
                   question: "What if I miss a live session?",
@@ -442,7 +442,7 @@ export function GcpeContent() {
                 {
                   question: "What's the time commitment per week?",
                   answer:
-                    "The Apprenticeship is eight to ten hours a week for six weeks. GCPE is eight to ten hours a week for twelve weeks, including live sessions and the work between them.",
+                    "The Technical Bootcamp is eight to ten hours a week for six weeks. GCPE is eight to ten hours a week for twelve weeks, including live sessions and the work between them.",
                 },
                 {
                   question: "What's your refund policy?",
@@ -455,9 +455,9 @@ export function GcpeContent() {
                     "We do not guarantee placement. We guarantee real deal experience that IB analysts have. You walk away with actual deal work in your portfolio, not textbook case studies. Alumni outcomes are confirmed case by case with admissions.",
                 },
                 {
-                  question: "What is the difference between the Apprenticeship, GCPE, and PGP?",
+                  question: "What is the difference between the Technical Bootcamp, GCPE, and PGP?",
                   answer:
-                    "The Apprenticeship is six weeks, for students and early-career candidates: a first model, a sector note, and one file you present. GCPE is the twelve-week technical sprint. PGP is the longer track for people who already execute deals.",
+                    "The Technical Bootcamp is six weeks, for students and early-career candidates: a first model, a sector note, and one file you present. GCPE is the twelve-week technical sprint. PGP is the longer track for people who already execute deals.",
                 },
                 {
                   question: "Can I join from outside the UK?",

@@ -5,7 +5,7 @@ const linkGroups = [
   {
     title: "Programme",
     links: [
-      { label: "PE Apprenticeship", href: "/apprenticeship" },
+      { label: "Technical Bootcamp", href: "/apprenticeship" },
       { label: "GCPE", href: "/gcpe" },
       { label: "PGP", href: "/pgp" },
       { label: "Apply", href: "/apply" },
