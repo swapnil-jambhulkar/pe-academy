@@ -40,7 +40,7 @@ export default function ApprenticeshipFit() {
         </p>
         <Button className="bg-white text-black hover:bg-gray-100" asChild>
           <Link href={`${APPRENTICESHIP.applySlug}#application`}>
-            Apply for the Apprenticeship
+            Apply for the Technical Bootcamp
             <ArrowRight className="ml-2 h-4 w-4" />
           </Link>
         </Button>

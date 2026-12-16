@@ -15,11 +15,11 @@ const others: Record<ProgrammeId, { href: string; label: string }[]> = {
     { href: PGP.slug, label: "PGP, forty-eight weeks" },
   ],
   gcpe: [
-    { href: APPRENTICESHIP.slug, label: "Apprenticeship, six weeks" },
+    { href: APPRENTICESHIP.slug, label: "Technical Bootcamp, six weeks" },
     { href: PGP.slug, label: "PGP, forty-eight weeks" },
   ],
   pgp: [
-    { href: APPRENTICESHIP.slug, label: "Apprenticeship, six weeks" },
+    { href: APPRENTICESHIP.slug, label: "Technical Bootcamp, six weeks" },
     { href: GCPE.slug, label: "GCPE, twelve weeks" },
   ],
 };

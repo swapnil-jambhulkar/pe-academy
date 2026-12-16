@@ -24,7 +24,7 @@ export default function FAQPage() {
             Frequently Asked Questions
           </h1>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Admissions and format for the PE Apprenticeship, GCPE, the Principal Programme, and the Day One Simulator.
+            Admissions and format for the Private Equity Technical Bootcamp, GCPE, the Principal Programme, and the Day One Simulator.
           </p>
         </div>
       </section>

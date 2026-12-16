@@ -228,14 +228,14 @@ export default function ProgrammeContent() {
                   ))}
                 </ul>
                 <p className="mt-4 text-sm leading-relaxed text-gray-500">
-                  Students and early-career candidates start with the six-week PE Apprenticeship. The Day One Simulator
+                  Students and early-career candidates start with the six-week Private Equity Technical Bootcamp. The Day One Simulator
                   is free if you want to test judgment under time pressure first.
                 </p>
                 <Link
                   href="/apprenticeship"
                   className="mt-3 mr-5 inline-flex items-center text-sm font-medium text-black underline-offset-4 hover:underline"
                 >
-                  Read the Apprenticeship
+                  Read the Technical Bootcamp
                   <ArrowRight className="ml-1.5 h-3.5 w-3.5" aria-hidden />
                 </Link>
                 <Link

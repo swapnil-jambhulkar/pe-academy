@@ -64,16 +64,16 @@ const otherPaths = [
   {
     seat: "A",
     role: "Breaking in",
-    line: "PGP is not an entry programme. The PE Apprenticeship is six weeks, for students and early-career candidates.",
+    line: "PGP is not an entry programme. The Private Equity Technical Bootcamp is six weeks, for students and early-career candidates.",
     href: "/apprenticeship",
-    cta: "Read the Apprenticeship",
+    cta: "Read the Technical Bootcamp",
   },
   {
     seat: "B",
     role: "Need the model taught",
-    line: "PGP assumes you can build an LBO unaided. The Apprenticeship teaches the first model.",
+    line: "PGP assumes you can build an LBO unaided. The Technical Bootcamp teaches the first model.",
     href: "/apply?track=apprenticeship",
-    cta: "Apply for the Apprenticeship",
+    cta: "Apply for the Technical Bootcamp",
   },
   {
     seat: "C",

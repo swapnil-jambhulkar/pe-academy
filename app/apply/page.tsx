@@ -21,9 +21,14 @@ function selectedTrack(value: string | undefined): ApplyProgramme {
   return "GCPE";
 }
 
+function trackLabel(track: ApplyProgramme): string {
+  if (track === "Apprenticeship") return APPRENTICESHIP.shortName;
+  return track;
+}
+
 export async function generateMetadata(): Promise<Metadata> {
   const nextCohort = formatNextCohortStart("long");
-  const description = `Apply to Norland Academy. The PE Apprenticeship is the six-week foundation for students and early-career candidates. GCPE is twelve weeks. PGP is the full-cycle track. Next cohort ${nextCohort}.`;
+  const description = `Apply to Norland Academy. The Private Equity Technical Bootcamp is the six-week foundation for students and early-career candidates. GCPE is twelve weeks. PGP is the full-cycle track. Next cohort ${nextCohort}.`;
   return {
     title: "Apply",
     description,
@@ -156,7 +161,7 @@ export default async function ApplyPage({
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-2xl">
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-3">Next step</p>
           <h2 className="font-heading text-2xl sm:text-4xl font-bold text-black mb-4">
-            Apply for {track}
+            Apply for {trackLabel(track)}
           </h2>
           <p className="text-gray-700 leading-relaxed mb-3">
             One form. The programme you select is what we review. Next cohort starts {nextCohort}. Most applications

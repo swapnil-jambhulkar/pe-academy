@@ -50,7 +50,7 @@ export default function FloatingCTA() {
           </Link>
         </Button>
         <Link href="/apprenticeship" className="mt-3 block text-xs text-black underline underline-offset-4">
-          Still early? The six-week Apprenticeship
+          Still early? The six-week Technical Bootcamp
         </Link>
       </div>
     </div>

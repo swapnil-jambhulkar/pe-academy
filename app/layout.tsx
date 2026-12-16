@@ -28,12 +28,13 @@ export const metadata: Metadata = {
     template: "%s | Norland Academy",
   },
   description:
-    "Six-week PE Apprenticeship for students and early-career candidates. Twelve-week GCPE. Forty-eight week PGP.",
+    "Six-week Private Equity Technical Bootcamp for students and early-career candidates. Twelve-week GCPE. Forty-eight week PGP.",
   keywords: [
     "graduate certificate private equity",
     "GCPE private equity",
     "PGP private equity programme",
     "private equity training",
+    "private equity technical bootcamp",
     "LBO modeling course",
     "day one analyst PE",
     "private equity simulator",
@@ -63,7 +64,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Norland Academy | 6, 12, and 48 week PE programmes",
     description:
-      "Six-week PE Apprenticeship, twelve-week GCPE, and forty-eight week PGP. Start where you are.",
+      "Six-week Private Equity Technical Bootcamp, twelve-week GCPE, and forty-eight week PGP. Start where you are.",
     type: "website",
     url: "https://norlandacademy.com",
     siteName: "Norland Academy",
@@ -81,7 +82,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Norland Academy | 6, 12, and 48 week PE programmes",
     description:
-      "Six-week PE Apprenticeship, twelve-week GCPE, and forty-eight week PGP. A student starts at six weeks.",
+      "Six-week Private Equity Technical Bootcamp, twelve-week GCPE, and forty-eight week PGP. A student starts at six weeks.",
     images: ["/og-image.svg"],
     creator: "@norlandcapital",
   },

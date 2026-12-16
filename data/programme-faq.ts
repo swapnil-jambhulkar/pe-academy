@@ -7,12 +7,12 @@ export const programmeFaqs = [
   {
     question: "Is the programme free?",
     answer:
-      "No. The PE Apprenticeship, GCPE, and the Principal Programme are paid. Tuition is confirmed at offer stage after your application is reviewed. The Day One Simulator and Forum resources are free.",
+      "No. The Private Equity Technical Bootcamp, GCPE, and the Principal Programme are paid. Tuition is confirmed at offer stage after your application is reviewed. The Day One Simulator and Forum resources are free.",
   },
   {
     question: "Who should apply?",
     answer:
-      "The Principal Programme is for professionals with three to eight years in transaction services, investment banking, corporate development, or strategy consulting who can build an LBO model unaided and have never owned a deal end to end. Students and early-career candidates start with the PE Apprenticeship.",
+      "The Principal Programme is for professionals with three to eight years in transaction services, investment banking, corporate development, or strategy consulting who can build an LBO model unaided and have never owned a deal end to end. Students and early-career candidates start with the Private Equity Technical Bootcamp.",
   },
   {
     question: "What is the admissions process?",
@@ -22,7 +22,7 @@ export const programmeFaqs = [
   {
     question: "What is the weekly time commitment?",
     answer:
-      "The PE Apprenticeship is eight to ten hours a week for six weeks. GCPE is eight to ten hours a week for twelve weeks. The Principal Programme is ten to twelve hours a week, including live sessions and written work due before each session.",
+      "The Private Equity Technical Bootcamp is eight to ten hours a week for six weeks. GCPE is eight to ten hours a week for twelve weeks. The Principal Programme is ten to twelve hours a week, including live sessions and written work due before each session.",
   },
   {
     question: "What if I miss a live session?",
