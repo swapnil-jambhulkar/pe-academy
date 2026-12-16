@@ -67,6 +67,7 @@ export default function ApprenticeshipPage() {
         applyLabel="Apply for the Apprenticeship"
         detailHref="#weeks"
         detailLabel="Open the six weeks"
+        titleSize="fit"
         paragraphs={[
           "This is cohort 4. For students, and for people in the first years of work. You build a model, write a short note on one industry, and give a yes or no on one company.",
           "Remote. Weekend sessions. Eight to ten hours a week. You do not need a finished model, a finance degree, or a banking internship.",
