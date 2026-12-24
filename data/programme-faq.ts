@@ -7,7 +7,7 @@ export const programmeFaqs = [
   {
     question: "Is the programme free?",
     answer:
-      "No. The Private Equity Technical Bootcamp, GCPE, and the Principal Programme are paid. Tuition is confirmed at offer stage after your application is reviewed. The Day One Simulator and Forum resources are free.",
+      "No. The Private Equity Technical Bootcamp, GCPE, and the Principal Programme are paid. The fee shown on the site follows your location. Where no fee is shown, tuition is confirmed at offer after your application is reviewed. The Day One Simulator and Forum resources are free.",
   },
   {
     question: "Who should apply?",

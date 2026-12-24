@@ -7,6 +7,7 @@ import { CommitteeCards } from "@/components/programme/SeatCards";
 import CurriculumSchedule from "@/components/programme/CurriculumSchedule";
 import Reveal from "@/components/ui/reveal";
 import ProgrammeHero from "@/components/programme/ProgrammeHero";
+import FeeShowcase from "@/components/programme/FeeShowcase";
 
 const pageLinks = [
   { href: "#pillars", label: "Signature" },
@@ -25,7 +26,7 @@ const formatFacts = [
   { label: "Deal universe", value: "£5 to £30m UK owner-managed" },
   { label: "Sessions", value: "Weekly + written deliverable" },
   { label: "Guests", value: "TS, Debt, Counsel" },
-  { label: "Tuition", value: "Confirmed at offer" },
+  { label: "Tuition", value: "By location" },
 ];
 
 const cohortRules = [
@@ -78,7 +79,7 @@ const admissionsSteps = [
   { step: "01", title: "Application", body: "Sector thesis and a reflection on a transaction you worked on." },
   { step: "02", title: "Review", body: "Every file is read individually. Most applications are declined." },
   { step: "03", title: "Fit conversation", body: "If the profile fits, a short call before any offer is made." },
-  { step: "04", title: "Offer", body: "Tuition confirmed at offer stage. Five seats per cohort." },
+  { step: "04", title: "Offer", body: "The published fee, or tuition confirmed at offer where no fee is shown. Five seats per cohort." },
 ] as const;
 
 export default function ProgrammeContent() {
@@ -97,7 +98,7 @@ export default function ProgrammeContent() {
         paragraphs={[
           "Forty-eight weeks. Source a proprietary £5 to £30 million UK target, structure the deal, and defend it to a voting investment committee.",
           "For people who already execute deals and can build an LBO unaided. Five seats. This is not where a student starts.",
-          "Applications are read individually. Tuition is confirmed at offer stage.",
+          "Applications are read individually. The fee shown is for your location.",
         ]}
       >
         <nav aria-label="Programme sections" className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm">
@@ -154,6 +155,11 @@ export default function ProgrammeContent() {
                   <p className="text-sm font-medium text-black leading-snug">{item.value}</p>
                 </div>
               ))}
+            </div>
+
+            <div className="mt-8">
+              <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-4">Fees</p>
+              <FeeShowcase highlight="pgp" />
             </div>
 
             <ul className="mt-4 grid sm:grid-cols-2 gap-x-6 gap-y-2">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { GcpeContent } from "@/components/programme/GcpeContent";
+import FeeShowcase from "@/components/programme/FeeShowcase";
 import { NEXT_COHORT_START } from "@/lib/programmes";
 
 export const metadata: Metadata = {
@@ -17,5 +18,5 @@ export const metadata: Metadata = {
 };
 
 export default function GcpePage() {
-  return <GcpeContent />;
+  return <GcpeContent fees={<FeeShowcase highlight="gcpe" />} />;
 }

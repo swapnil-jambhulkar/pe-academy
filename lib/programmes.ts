@@ -1,6 +1,6 @@
 /** Shared programme definitions for marketing pages and homepage. */
 
-export const PAID_PROGRAMME_NOTE = "Tuition is confirmed at offer stage.";
+export const PAID_PROGRAMME_NOTE = "Published fees depend on location. Where no fee is shown, tuition is confirmed at offer.";
 
 /** Official Academy application form (Google Forms). Responses collect in the linked sheet. */
 export const APPLY_FORM_URL = "https://forms.gle/KNGYMiFAVYg6j72u8";
