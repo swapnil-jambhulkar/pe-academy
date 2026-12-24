@@ -170,8 +170,8 @@ export default function CurriculumSchedule() {
 
       <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-2">One file, week by week</p>
       <p className="text-sm text-gray-600 max-w-2xl leading-relaxed mb-8">
-        PGP runs for forty-eight weeks. The phases below are how one file is built and defended, in twelve weeks of
-        that work. Open a phase to read its sessions and written deliverables.
+        PGP runs for twelve weeks. The phases below are how one file is built and defended. Open a phase to read its
+        sessions and written deliverables.
       </p>
 
       <Accordion type="multiple" defaultValue={[]} className="space-y-3 border-0">

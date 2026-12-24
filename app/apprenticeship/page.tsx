@@ -10,6 +10,7 @@ import ApprenticeshipApplyBar from "@/components/programme/ApprenticeshipApplyBa
 import ApprenticeshipCampuses from "@/components/programme/ApprenticeshipCampuses";
 import ApprenticeshipReviews from "@/components/programme/ApprenticeshipReviews";
 import ApprenticeshipWorth from "@/components/programme/ApprenticeshipWorth";
+import FeeShowcase from "@/components/programme/FeeShowcase";
 import {
   APPRENTICESHIP,
   formatNextCohortStart,
@@ -143,6 +144,9 @@ export default function ApprenticeshipPage() {
           <p className="text-base text-gray-700 leading-relaxed max-w-3xl mb-10">
             You should know who reads the file, and what the money is for, before an offer arrives.
           </p>
+          <div className="mb-10">
+            <FeeShowcase highlight="apprenticeship" />
+          </div>
           <ApprenticeshipWorth />
         </div>
       </section>

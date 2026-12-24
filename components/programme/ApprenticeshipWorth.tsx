@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { APPRENTICESHIP, PAID_PROGRAMME_NOTE } from "@/lib/programmes";
+import { APPRENTICESHIP } from "@/lib/programmes";
 
 const included = [
   "Weekend live sessions, eight to ten hours a week, for six weeks.",
@@ -46,7 +46,7 @@ export default function ApprenticeshipWorth() {
           ))}
         </ul>
         <p className="text-sm text-gray-700 leading-relaxed mb-6">
-          You are not charged on this form. {PAID_PROGRAMME_NOTE} You can decline the offer.
+          You are not charged on this form. You can decline the offer.
         </p>
         <Button className="bg-black text-white hover:bg-gray-900" asChild>
           <Link href={`${APPRENTICESHIP.applySlug}#application`}>

@@ -26,7 +26,7 @@ export default function AboutPage() {
             defends the recommendation in a room that votes.
           </p>
           <p>
-            The Principal Programme is the forty-eight week offering: five seats, by application. Participants build a
+            The Principal Programme is the twelve-week offering: five seats, by application. Participants build a
             proprietary target universe among {PROGRAMME.dealUniverse}, run real owner outreach, write an investment
             memorandum, and face an external investment committee of people who invest for a living.
           </p>
@@ -55,7 +55,7 @@ export default function AboutPage() {
               foundation or for candidates who already want the longer desk
             </li>
             <li>
-              <span className="font-semibold text-black">The Principal Programme</span>: forty-eight weeks, for
+              <span className="font-semibold text-black">The Principal Programme</span>: twelve weeks, for
               professionals who have executed deals and never owned one
             </li>
             <li>

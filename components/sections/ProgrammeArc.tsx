@@ -12,10 +12,10 @@ export default function ProgrammeArc() {
             How PGP works
           </p>
           <h2 className="text-3xl sm:text-4xl font-heading font-bold text-black mb-4">
-            One file, inside forty-eight weeks
+            One file, inside twelve weeks
           </h2>
           <p className="text-base text-gray-700 leading-relaxed max-w-3xl mb-10">
-            PGP runs for forty-eight weeks. The view below is how one file is built on {PROGRAMME.dealUniverse}:
+            PGP runs for twelve weeks. The view below is how one file is built on {PROGRAMME.dealUniverse}:
             origination, diligence, structure, then the defence.
           </p>
         </Reveal>

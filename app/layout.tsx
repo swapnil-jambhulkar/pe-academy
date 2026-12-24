@@ -24,11 +24,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://norlandacademy.com"),
   title: {
-    default: "Norland Academy | 6, 12, and 48 week PE programmes",
+    default: "Norland Academy | 6 and 12 week PE programmes",
     template: "%s | Norland Academy",
   },
   description:
-    "Six-week Private Equity Technical Bootcamp for students and early-career candidates. Twelve-week GCPE. Forty-eight week PGP.",
+    "Six-week Private Equity Technical Bootcamp for students and early-career candidates. Twelve-week GCPE. Twelve-week PGP.",
   keywords: [
     "graduate certificate private equity",
     "GCPE private equity",
@@ -62,9 +62,9 @@ export const metadata: Metadata = {
     apple: "/favicon.svg",
   },
   openGraph: {
-    title: "Norland Academy | 6, 12, and 48 week PE programmes",
+    title: "Norland Academy | 6 and 12 week PE programmes",
     description:
-      "Six-week Private Equity Technical Bootcamp, twelve-week GCPE, and forty-eight week PGP. Start where you are.",
+      "Six-week Private Equity Technical Bootcamp, twelve-week GCPE, and twelve-week PGP. Start where you are.",
     type: "website",
     url: "https://norlandacademy.com",
     siteName: "Norland Academy",
@@ -80,9 +80,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Norland Academy | 6, 12, and 48 week PE programmes",
+    title: "Norland Academy | 6 and 12 week PE programmes",
     description:
-      "Six-week Private Equity Technical Bootcamp, twelve-week GCPE, and forty-eight week PGP. A student starts at six weeks.",
+      "Six-week Private Equity Technical Bootcamp, twelve-week GCPE, and twelve-week PGP. A student starts at six weeks.",
     images: ["/og-image.svg"],
     creator: "@norlandcapital",
   },

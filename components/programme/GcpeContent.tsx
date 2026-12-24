@@ -28,6 +28,7 @@ import {
   PAID_PROGRAMME_NOTE,
 } from "@/lib/programmes";
 import ProgrammeHero from "@/components/programme/ProgrammeHero";
+import type { ReactNode } from "react";
 
 // 12-Week GCPE Curriculum
 const fullCurriculum = [
@@ -196,10 +197,10 @@ const formatFacts = [
   { label: "Duration", value: "Twelve weeks" },
   { label: "Seats", value: "Ten" },
   { label: "Hours / week", value: "8 to 10" },
-  { label: "Tuition", value: "Confirmed at offer" },
+  { label: "Tuition", value: "By location" },
 ];
 
-export function GcpeContent() {
+export function GcpeContent({ fees }: { fees: ReactNode }) {
   const [cohortStartDisplay, setCohortStartDisplay] = useState(() => formatNextCohortStart("long"));
 
   useEffect(() => {
@@ -262,6 +263,11 @@ export function GcpeContent() {
                 </p>
               </div>
             ))}
+          </div>
+
+          <div className="mt-8 bg-white text-black p-5 sm:p-6">
+            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-4">Fees</p>
+            {fees}
           </div>
 
           <ul className="mt-6 grid sm:grid-cols-2 gap-x-8 gap-y-2">
@@ -427,7 +433,7 @@ export function GcpeContent() {
                 {
                   question: "Are the programmes free?",
                   answer:
-                    "No. The Technical Bootcamp, GCPE, and PGP are paid programmes. The Day One Simulator is free. Tuition for cohort programmes is confirmed at offer stage after your application is reviewed.",
+                    "No. The Technical Bootcamp, GCPE, and PGP are paid programmes. The Day One Simulator is free. The fee shown follows your location. Where no fee is shown, tuition is confirmed at offer after your application is reviewed.",
                 },
                 {
                   question: "How does admissions work?",
@@ -457,7 +463,7 @@ export function GcpeContent() {
                 {
                   question: "What is the difference between the Technical Bootcamp, GCPE, and PGP?",
                   answer:
-                    "The Technical Bootcamp is six weeks, for students and early-career candidates: a first model, a sector note, and one file you present. GCPE is the twelve-week technical sprint. PGP is the longer track for people who already execute deals.",
+                    "The Technical Bootcamp is six weeks, for students and early-career candidates: a first model, a sector note, and one file you present. GCPE is the twelve-week technical sprint. PGP is twelve weeks, for people who already execute deals.",
                 },
                 {
                   question: "Can I join from outside the UK?",

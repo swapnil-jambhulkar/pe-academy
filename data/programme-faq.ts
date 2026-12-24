@@ -2,12 +2,12 @@ export const programmeFaqs = [
   {
     question: "What is The Principal Programme?",
     answer:
-      "A forty-eight week programme for mid career deal professionals. You source a proprietary acquisition target among £5 to £30 million owner-managed UK businesses, run real owner outreach, price it, structure it, write an investment memorandum, and defend the recommendation to an external investment committee that votes. Five seats per cohort. By application.",
+      "A twelve-week programme for mid career deal professionals. You source a proprietary acquisition target among £5 to £30 million owner-managed UK businesses, run real owner outreach, price it, structure it, write an investment memorandum, and defend the recommendation to an external investment committee that votes. Five seats per cohort. By application.",
   },
   {
     question: "Is the programme free?",
     answer:
-      "No. The Private Equity Technical Bootcamp, GCPE, and the Principal Programme are paid. Tuition is confirmed at offer stage after your application is reviewed. The Day One Simulator and Forum resources are free.",
+      "No. The Private Equity Technical Bootcamp, GCPE, and the Principal Programme are paid. The fee shown on the site follows your location. Where no fee is shown, tuition is confirmed at offer after your application is reviewed. The Day One Simulator and Forum resources are free.",
   },
   {
     question: "Who should apply?",
