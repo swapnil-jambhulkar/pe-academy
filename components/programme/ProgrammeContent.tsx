@@ -19,7 +19,7 @@ const pageLinks = [
 ];
 
 const formatFacts = [
-  { label: "Duration", value: "Forty-eight weeks" },
+  { label: "Duration", value: PROGRAMME.duration },
   { label: "Seats", value: "Five" },
   { label: "Hours / week", value: "10 to 12" },
   { label: "Applications", value: "Open now" },
@@ -96,7 +96,7 @@ export default function ProgrammeContent() {
         detailHref="#curriculum"
         detailLabel="View curriculum"
         paragraphs={[
-          "Forty-eight weeks. Source a proprietary £5 to £30 million UK target, structure the deal, and defend it to a voting investment committee.",
+          "Twelve weeks. Source a proprietary £5 to £30 million UK target, structure the deal, and defend it to a voting investment committee.",
           "For people who already execute deals and can build an LBO unaided. Five seats. This is not where a student starts.",
           "Applications are read individually. The fee shown is for your location.",
         ]}

@@ -463,7 +463,7 @@ export function GcpeContent({ fees }: { fees: ReactNode }) {
                 {
                   question: "What is the difference between the Technical Bootcamp, GCPE, and PGP?",
                   answer:
-                    "The Technical Bootcamp is six weeks, for students and early-career candidates: a first model, a sector note, and one file you present. GCPE is the twelve-week technical sprint. PGP is the longer track for people who already execute deals.",
+                    "The Technical Bootcamp is six weeks, for students and early-career candidates: a first model, a sector note, and one file you present. GCPE is the twelve-week technical sprint. PGP is twelve weeks, for people who already execute deals.",
                 },
                 {
                   question: "Can I join from outside the UK?",

@@ -3,7 +3,7 @@ export type FeeProgramme = "apprenticeship" | "gcpe" | "pgp";
 export const FEE_PROGRAMMES: { id: FeeProgramme; name: string; length: string }[] = [
   { id: "apprenticeship", name: "Private Equity Technical Bootcamp", length: "Six weeks" },
   { id: "gcpe", name: "GCPE", length: "Twelve weeks" },
-  { id: "pgp", name: "PGP", length: "Forty-eight weeks" },
+  { id: "pgp", name: "PGP", length: "Twelve weeks" },
 ];
 
 const USD_FEES: Record<FeeProgramme, number> = {

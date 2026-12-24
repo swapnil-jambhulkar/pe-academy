@@ -26,7 +26,7 @@ export const NEXT_COHORT_START = formatNextCohortStart("long");
 
 export const ACADEMY_SHARED = {
   intro:
-    "Three programmes, in order. Six weeks is the Private Equity Technical Bootcamp, for students and early-career candidates. Twelve weeks is GCPE, the technical sprint. Forty-eight weeks is PGP, for people who already execute deals. None of them is a lecture course.",
+    "Three programmes, in order. Six weeks is the Private Equity Technical Bootcamp, for students and early-career candidates. Twelve weeks is GCPE, the technical sprint. Twelve weeks is also PGP, for people who already execute deals. None of them is a lecture course.",
   outcomes: [
     {
       title: "Work you do",
@@ -84,7 +84,7 @@ export const GCPE = {
 } as const;
 
 /**
- * PGP: 48-week full-cycle track.
+ * PGP: 12-week full-cycle track.
  * Site pages that still say "Principal Programme" map to this offering over time.
  */
 export const PGP = {
@@ -94,9 +94,9 @@ export const PGP = {
   shortName: "PGP",
   name: "Post-Graduate Programme",
   fullName: "PGP · Post-Graduate Programme",
-  weeks: 48,
-  duration: "Forty-eight weeks",
-  formatLabel: "48-Week Full-Cycle Track",
+  weeks: 12,
+  duration: "Twelve weeks",
+  formatLabel: "12-Week Full-Cycle Track",
   seats: null as number | null,
   tagline: "The complete lifecycle of an acquisition.",
   admissionsNote: "By application.",
@@ -116,7 +116,7 @@ export const PROGRAMME = {
   shortName: "PGP",
   name: "The Principal Programme",
   fullName: "PGP · The Principal Programme",
-  duration: "Forty-eight weeks",
+  duration: "Twelve weeks",
   seats: 5,
   tagline: "You have executed deals and never owned one.",
   admissionsNote: "By application.",

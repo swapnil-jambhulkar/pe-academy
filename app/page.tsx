@@ -30,10 +30,10 @@ export default function Home() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-500 mb-3">Three programmes</p>
           <h2 className="text-3xl sm:text-4xl font-heading font-bold text-black mb-4">
-            Six, twelve, or forty-eight weeks.
+            Six or twelve weeks.
           </h2>
           <p className="text-base text-gray-700 leading-relaxed max-w-3xl mb-10">
-            A student starts at six weeks. Select the length that matches the seat.
+            A student starts at six weeks. Select the programme that matches the seat.
           </p>
           <ProgrammeChooser />
         </div>

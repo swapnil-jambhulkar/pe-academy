@@ -12,11 +12,11 @@ type ProgrammeId = "apprenticeship" | "gcpe" | "pgp";
 const others: Record<ProgrammeId, { href: string; label: string }[]> = {
   apprenticeship: [
     { href: GCPE.slug, label: "GCPE, twelve weeks" },
-    { href: PGP.slug, label: "PGP, forty-eight weeks" },
+    { href: PGP.slug, label: "PGP, twelve weeks" },
   ],
   gcpe: [
     { href: APPRENTICESHIP.slug, label: "Technical Bootcamp, six weeks" },
-    { href: PGP.slug, label: "PGP, forty-eight weeks" },
+    { href: PGP.slug, label: "PGP, twelve weeks" },
   ],
   pgp: [
     { href: APPRENTICESHIP.slug, label: "Technical Bootcamp, six weeks" },
